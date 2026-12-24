@@ -50,7 +50,7 @@ Diseño: hero 3D interactivo, grid de productos con hover, checkout simple sin s
 Funcionalidades: cuentas de usuario (favoritos/historial), reviews, categorías/tags. (Newsletter descartado por ahora.)
 
 Hecho:
-- Cuentas con Supabase Auth (email + contraseña, confirmación por mail), tabla `profiles` con nombre visible, página `/cuenta`, sesión refrescada por `src/proxy.ts`
+- Cuentas con Supabase Auth (email + contraseña), tabla `profiles` con nombre visible, página `/cuenta`, sesión refrescada por `src/proxy.ts`
 - Categorías con filtro en el catálogo (heredado de Fase 1)
 - Favoritos: tabla `favorites` con RLS por usuario, corazón en cada card y en el detalle (optimista), página `/favoritos` enlazada desde `/cuenta`
 - Reseñas: tabla `reviews` (una por usuario y producto, 1–5 estrellas + comentario opcional), promedio y listado en el detalle del producto, alta/edición/borrado con Server Actions. Por ahora puede opinar cualquier usuario logueado; cuando exista el historial de pedidos se puede limitar a quienes compraron
@@ -75,6 +75,9 @@ Página privada para cargar y editar emprendimientos y productos (fotos, precios
 Pedidos (`/admin/pedidos`, con aviso en el panel de cuántos esperan): se buscan por el número que llega en el WhatsApp (`Pedido #ABCD1234`) y se avanzan con `set_order_status` (solo admins, valida el flujo en la base): `requested` → `confirmed` (descuenta stock de lo que no es por encargo) → `delivered`, o `cancelled` (si ya estaba confirmado, repone el stock). Un pedido `paid` de Wompi solo pasa a `delivered`. El comprador ve el estado en `/pedidos`. Migración: `20261224120000_order_fulfillment.sql`.
 
 Pendiente: al reemplazar o borrar un producto/emprendimiento su foto vieja queda en Storage; limpiar huérfanas si se acumulan.
+
+## Correos de Supabase Auth
+"Confirm email" está **desactivado** (dic-2026): el servicio de correo que trae Supabase solo envía a los miembros del equipo del proyecto y con un límite muy bajo por hora, así que los clientes no recibían la confirmación. Al registrarse se entra directo. Cuando haya dominio propio: configurar un SMTP propio (Resend, Brevo) en Authentication → Emails → SMTP Settings y volver a activar la confirmación. Si un correo ya tiene cuenta, el registro avisa "Ya hay una cuenta con ese correo" (Supabase no manda nada en ese caso).
 
 ## Publicación
 En producción: https://university-store-xi.vercel.app (Vercel, equipo `alwars`, se despliega con cada push a `main`).
