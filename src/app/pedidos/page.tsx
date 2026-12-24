@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { requireProfile } from "@/lib/auth";
+import { OrderStatusBadge } from "@/components/order-status-badge";
 import { getMyOrders, type Order } from "@/lib/orders";
 import { formatPrice } from "@/lib/products";
 
@@ -31,8 +32,8 @@ export default function PedidosPage() {
 }
 
 async function OrderList() {
-  await requireProfile("/pedidos");
-  const orders = await getMyOrders();
+  const profile = await requireProfile("/pedidos");
+  const orders = await getMyOrders(profile.id);
 
   if (orders.length === 0) {
     return (
@@ -65,6 +66,7 @@ function OrderCard({ order }: { order: Order }) {
     day: "numeric",
     month: "long",
     year: "numeric",
+    timeZone: "America/Bogota",
   }).format(new Date(order.createdAt));
 
   return (
@@ -73,22 +75,11 @@ function OrderCard({ order }: { order: Order }) {
         <div>
           <p className="font-display text-lg font-bold">{date}</p>
           <p className="text-xs text-foreground-soft">
-            Pedido #{order.id.slice(0, 8).toUpperCase()}
+            Pedido #{order.reference}
+            {order.channel === "whatsapp" && " · por WhatsApp"}
           </p>
         </div>
-        {order.status === "requested" ? (
-          <span className="rounded-full bg-yellow px-3 py-1 text-xs font-extrabold uppercase tracking-wide text-ink">
-            Pedido por WhatsApp
-          </span>
-        ) : order.status === "paid" ? (
-          <span className="rounded-full bg-primary-tint px-3 py-1 text-xs font-extrabold uppercase tracking-wide text-primary">
-            Pagado
-          </span>
-        ) : (
-          <span className="rounded-full bg-background px-3 py-1 text-xs font-extrabold uppercase tracking-wide text-foreground-soft">
-            Reembolsado
-          </span>
-        )}
+        <OrderStatusBadge status={order.status} />
       </header>
 
       <ul className="flex flex-col gap-3">
