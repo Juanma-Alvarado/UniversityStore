@@ -3,7 +3,6 @@ import { Archivo, Instrument_Sans } from "next/font/google";
 import { AuthProvider } from "@/lib/auth-context";
 import { CartProvider } from "@/lib/cart-context";
 import { FavoritesProvider } from "@/lib/favorites-context";
-import { GlowBg } from "@/components/glow-bg";
 import { Header } from "@/components/header";
 import { SiteFooter } from "@/components/site-footer";
 import { SmoothScrollProvider } from "@/components/smooth-scroll-provider";
@@ -57,7 +56,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <AuthProvider>
             <FavoritesProvider>
               <CartProvider>
-                <GlowBg />
                 <Header />
                 {children}
                 <SiteFooter />

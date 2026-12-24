@@ -8,14 +8,11 @@ export function ThemeToggle() {
   const [theme, setTheme] = useState<Theme>("light");
 
   useEffect(() => {
-    // localStorage y matchMedia no existen en el server: esto solo puede leerse
-    // después del mount, para que el ícono refleje el tema real del cliente.
-    const stored = localStorage.getItem("theme");
-    if (stored === "dark" || stored === "light") {
+    // localStorage no existe en el server: se lee después del mount. Sin
+    // elección guardada el sitio es claro (fondo blanco), aunque el sistema esté en oscuro.
+    if (localStorage.getItem("theme") === "dark") {
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      setTheme(stored);
-    } else {
-      setTheme(window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      setTheme("dark");
     }
   }, []);
 
@@ -32,7 +29,7 @@ export function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label="Cambiar entre modo claro y oscuro"
-      className="flex h-11 w-11 items-center justify-center rounded-2xl border border-line bg-surface text-lg"
+      className="flex h-11 w-11 items-center justify-center rounded-full bg-subtle text-lg transition-colors hover:bg-primary-tint"
     >
       {theme === "dark" ? "☀️" : "🌙"}
     </button>

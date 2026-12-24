@@ -1,51 +1,30 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #fff8f3;
+  --bg: #ffffff;
   --fg: #181511;
   --fg-soft: #867b72;
   --surface: #ffffff;
+  /* Gris muy claro de tarjetas de categoría, buscador y botones del header. */
+  --subtle: #f4f4f2;
   --line: rgba(24, 21, 17, 0.08);
   --primary: #17b35b;
   --primary-press: #0f9148;
   --primary-tint: #d9f5e3;
   --accent-yellow: #ffc527;
-  /* Tercer color (links "Ver todo", categorías, luces): verde azulado derivado del verde. */
+  /* Tercer color (links "Ver todo", categorías): verde azulado derivado del verde. */
   --secondary: #0d8f80;
-  /* Luces del fondo y brillo de botones/cards. */
-  --glow-strong: 0.22;
-  --glow-soft: 0.16;
-  --glow-yellow: 0.22;
-  --halo-opacity: 0.5;
+  /* Brillo verde de botones. */
   --shadow-glow: 0 14px 34px -12px rgba(23, 179, 91, 0.55);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not(.light) {
-    --bg: #121212;
-    --fg: #f5f3ef;
-    --fg-soft: #a8a39a;
-    --surface: #1c1c1c;
-    --line: rgba(255, 255, 255, 0.1);
-    --primary: #1fcb6e;
-    --primary-press: #17a85a;
-    --primary-tint: #163826;
-    /* Dorado apagado: el amarillo puro satura demasiado sobre fondo oscuro. */
-    --accent-yellow: #dcb75e;
-    --secondary: #3fd2bd;
-    --glow-strong: 0.12;
-    --glow-soft: 0.1;
-    --glow-yellow: 0.04;
-    --halo-opacity: 0.14;
-    --shadow-glow: 0 14px 34px -12px rgba(31, 203, 110, 0.45);
-  }
-}
-
+/* Modo oscuro solo si se elige con el botón (el claro, fondo blanco, es el de siempre). */
 :root.dark {
   --bg: #121212;
   --fg: #f5f3ef;
   --fg-soft: #a8a39a;
   --surface: #1c1c1c;
+  --subtle: #1f1f1f;
   --line: rgba(255, 255, 255, 0.1);
   --primary: #1fcb6e;
   --primary-press: #17a85a;
@@ -53,10 +32,6 @@
   /* Dorado apagado: el amarillo puro satura demasiado sobre fondo oscuro. */
   --accent-yellow: #dcb75e;
   --secondary: #3fd2bd;
-  --glow-strong: 0.12;
-  --glow-soft: 0.1;
-  --glow-yellow: 0.04;
-  --halo-opacity: 0.14;
   --shadow-glow: 0 14px 34px -12px rgba(31, 203, 110, 0.45);
 }
 
@@ -65,6 +40,7 @@
   --color-foreground: var(--fg);
   --color-foreground-soft: var(--fg-soft);
   --color-surface: var(--surface);
+  --color-subtle: var(--subtle);
   --color-line: var(--line);
   --color-primary: var(--primary);
   --color-primary-press: var(--primary-press);
@@ -90,7 +66,7 @@ h3 {
   letter-spacing: -0.02em;
 }
 
-/* ---------- Luces y animaciones (dirección visual del rediseño) ---------- */
+/* ---------- Utilidades y animaciones ---------- */
 
 /* Card que se levanta y brilla en verde al pasar el mouse. */
 @utility card-glow {
@@ -144,25 +120,9 @@ h3 {
   }
 }
 
-/* Mancha de luz del fondo. */
-@utility blob {
-  filter: blur(90px);
-  animation: drift 18s ease-in-out infinite;
-}
-
 /* Entrada: sube y aparece. Con style={{ animationDelay }} se escalona. */
 @utility animate-rise {
   animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-
-@keyframes drift {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
-  50% {
-    transform: translate(60px, 40px) scale(1.15);
-  }
 }
 
 @keyframes rise {
@@ -177,7 +137,6 @@ h3 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .blob,
   .animate-rise,
   .page-title,
   .animate-pulse {
