@@ -124,3 +124,26 @@ export async function deleteVenture(id: string): Promise<AdminFormState> {
   refresh();
   redirect("/admin");
 }
+
+const ORDER_TARGETS = ["confirmed", "delivered", "cancelled"] as const;
+type OrderTarget = (typeof ORDER_TARGETS)[number];
+
+/** El flujo permitido y el ajuste de stock los valida la base (set_order_status). */
+export async function setOrderStatus(orderId: string, status: OrderTarget): Promise<AdminFormState> {
+  const { supabase } = await requireAdmin();
+  if (!ORDER_TARGETS.includes(status)) return { ok: false, message: "Estado inválido." };
+
+  const { error } = await supabase.rpc("set_order_status", { p_order_id: orderId, p_status: status });
+  if (error) {
+    console.error("[set_order_status]", error);
+    return {
+      ok: false,
+      message: error.message.includes("No se puede pasar")
+        ? "Ese pedido ya cambió de estado. Recarga la página."
+        : "No se pudo actualizar el pedido.",
+    };
+  }
+
+  refresh();
+  return { ok: true, message: "Pedido actualizado." };
+}

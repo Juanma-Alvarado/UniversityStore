@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { requireAdmin } from "@/lib/admin";
+import { countOpenOrders } from "@/lib/orders";
 import { formatPrice, getProducts } from "@/lib/products";
 import { getVentures } from "@/lib/ventures";
 
@@ -11,7 +12,7 @@ export default function AdminPage() {
       <h1 className="page-title mb-2">
         Panel de <span className="text-primary">administración</span>
       </h1>
-      <p className="mb-10 text-foreground-soft">Carga y edita los emprendimientos y productos de la tienda.</p>
+      <p className="mb-10 text-foreground-soft">Atiende los pedidos y carga los emprendimientos y productos de la tienda.</p>
       <Suspense fallback={<div className="h-96 animate-pulse rounded-[28px] bg-surface" />}>
         <Dashboard />
       </Suspense>
@@ -21,11 +22,33 @@ export default function AdminPage() {
 
 async function Dashboard() {
   await requireAdmin("/admin");
-  const [products, ventures] = await Promise.all([getProducts(), getVentures()]);
+  const [products, ventures, openOrders] = await Promise.all([getProducts(), getVentures(), countOpenOrders()]);
   const ventureName = new Map(ventures.map((v) => [v.id, v.name]));
 
   return (
     <div className="flex flex-col gap-12">
+      <Link
+        href="/admin/pedidos"
+        className="panel flex items-center gap-4 rounded-[24px] p-5 transition-colors hover:border-primary"
+      >
+        <span
+          className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl font-display text-2xl font-extrabold ${
+            openOrders > 0 ? "bg-yellow text-ink" : "bg-primary-tint text-primary"
+          }`}
+        >
+          {openOrders}
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="font-display text-xl font-extrabold">Pedidos</p>
+          <p className="text-sm text-foreground-soft">
+            {openOrders === 0
+              ? "No hay pedidos por atender."
+              : `${openOrders} ${openOrders === 1 ? "pedido espera" : "pedidos esperan"} confirmación o entrega.`}
+          </p>
+        </div>
+        <span aria-hidden className="text-foreground-soft">→</span>
+      </Link>
+
       <section>
         <SectionHeader title="Productos" count={products.length} href="/admin/productos/nuevo" cta="Nuevo producto" />
         <ul className="flex flex-col gap-2.5">
