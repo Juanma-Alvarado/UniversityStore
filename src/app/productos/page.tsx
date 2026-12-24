@@ -34,6 +34,7 @@ async function Catalog() {
       items={products.map((product) => ({
         id: product.id,
         category: product.category,
+        search: [product.name, product.category, product.description, product.venture?.name ?? ""].join(" "),
         card: <ProductCard product={product} />,
       }))}
     />
