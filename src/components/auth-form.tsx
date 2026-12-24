@@ -73,6 +73,13 @@ export function AuthForm() {
       setLoading(false);
       return;
     }
+    if (data.user && data.user.identities?.length === 0) {
+      // El correo ya tiene cuenta: Supabase responde como si todo saliera bien
+      // (para no revelar qué correos existen) pero no manda ningún correo.
+      setError("Ya hay una cuenta con ese correo. Ingresa con tu contraseña.");
+      setLoading(false);
+      return;
+    }
     if (data.session) {
       // Confirmación por mail desactivada en Supabase: ya queda logueado.
       router.replace(next);
