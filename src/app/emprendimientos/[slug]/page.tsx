@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProductCard } from "@/components/product-card";
+import { PRODUCT_GRID } from "@/lib/ui";
 import { ProductGridSkeleton } from "@/components/product-grid-skeleton";
 import { WhatsAppButton } from "@/components/whatsapp-button";
 import {
@@ -179,7 +180,7 @@ async function VentureProducts({ ventureId }: { ventureId: string }) {
   }
 
   return (
-    <div className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
+    <div className={PRODUCT_GRID}>
       {products.map((product, i) => (
         <ProductCard key={product.id} product={product} index={i} />
       ))}

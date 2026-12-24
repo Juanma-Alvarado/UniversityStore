@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ProductCard } from "@/components/product-card";
+import { PRODUCT_GRID } from "@/lib/ui";
 import { useFavorites } from "@/lib/favorites-context";
 import type { Product } from "@/lib/products";
 
@@ -28,7 +29,7 @@ export function FavoritesGrid({ products }: { products: Product[] }) {
   }
 
   return (
-    <div className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
+    <div className={PRODUCT_GRID}>
       {visible.map((product) => (
         <ProductCard key={product.id} product={product} />
       ))}

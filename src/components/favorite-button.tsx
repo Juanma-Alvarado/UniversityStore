@@ -25,7 +25,7 @@ export function FavoriteButton({ productId, productName, size = "sm", className 
   const active = isFavorite(productId);
 
   function handleClick(e: MouseEvent) {
-    // Vive dentro del <Link> de la card: no tiene que navegar al producto.
+    // No debe navegar al producto aunque la card sea un link.
     e.preventDefault();
     e.stopPropagation();
     if (!user) {
