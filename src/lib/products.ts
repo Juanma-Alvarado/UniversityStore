@@ -14,12 +14,18 @@ export type Product = {
   category: string;
   venture_id: string | null;
   created_at: string;
+  /** Quién lo hace (nombre y foto para la card). null en los productos propios. */
+  venture?: ProductVenture | null;
 };
+
+export type ProductVenture = { slug: string; name: string; image_url: string | null };
+
+export const PRODUCT_SELECT = "*, venture:ventures(slug, name, image_url)";
 
 export async function getProducts(): Promise<Product[]> {
   const { data, error } = await supabase
     .from("products")
-    .select("*")
+    .select(PRODUCT_SELECT)
     .order("created_at", { ascending: true });
 
   if (error) throw error;
@@ -29,7 +35,7 @@ export async function getProducts(): Promise<Product[]> {
 export const getProductBySlug = cache(async (slug: string): Promise<Product | null> => {
   const { data, error } = await supabase
     .from("products")
-    .select("*")
+    .select(PRODUCT_SELECT)
     .eq("slug", slug)
     .maybeSingle();
 

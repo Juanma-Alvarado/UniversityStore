@@ -1,6 +1,6 @@
 import { cache } from "react";
 import { supabase } from "@/lib/supabase";
-import type { Product } from "@/lib/products";
+import { PRODUCT_SELECT, type Product } from "@/lib/products";
 
 export type Venture = {
   id: string;
@@ -51,7 +51,7 @@ export async function getVentureById(id: string): Promise<Venture | null> {
 export async function getVentureProducts(ventureId: string): Promise<Product[]> {
   const { data, error } = await supabase
     .from("products")
-    .select("*")
+    .select(PRODUCT_SELECT)
     .eq("venture_id", ventureId)
     .order("created_at", { ascending: true });
 

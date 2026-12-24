@@ -3,7 +3,7 @@ import { requireProfile } from "@/lib/auth";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { FavoritesGrid } from "@/components/favorites-grid";
 import { ProductGridSkeleton } from "@/components/product-grid-skeleton";
-import type { Product } from "@/lib/products";
+import { PRODUCT_SELECT, type Product } from "@/lib/products";
 
 export const metadata = {
   title: "Favoritos",
@@ -30,7 +30,7 @@ async function FavoriteProducts() {
   // RLS ya limita a los favoritos del usuario logueado.
   const { data, error } = await supabase
     .from("favorites")
-    .select("products(*)")
+    .select(`products(${PRODUCT_SELECT})`)
     .order("created_at", { ascending: false });
   if (error) throw error;
 
