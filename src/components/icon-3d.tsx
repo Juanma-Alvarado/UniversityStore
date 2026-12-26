@@ -14,7 +14,6 @@ import flores from "@/assets/icons/flores.webp";
 import luna from "@/assets/icons/luna.webp";
 import papeleria from "@/assets/icons/papeleria.webp";
 import pedidos from "@/assets/icons/pedidos.webp";
-import perfil from "@/assets/icons/perfil.webp";
 import postres from "@/assets/icons/postres.webp";
 import ropa from "@/assets/icons/ropa.webp";
 import sol from "@/assets/icons/sol.webp";
@@ -41,7 +40,6 @@ const ICONS = {
   luna,
   papeleria,
   pedidos,
-  perfil,
   postres,
   ropa,
   sol,

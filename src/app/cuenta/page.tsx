@@ -1,8 +1,9 @@
 import { Suspense } from "react";
+import Link from "next/link";
 import { isCurrentUserAdmin } from "@/lib/admin";
 import { requireProfile } from "@/lib/auth";
 import { currentUserHasStore } from "@/lib/store";
-import { MenuCard } from "@/components/menu-card";
+import { Icon3D } from "@/components/icon-3d";
 import { ProfileForm } from "@/components/profile-form";
 import { SignOutButton } from "@/components/sign-out-button";
 
@@ -48,15 +49,60 @@ async function AccountDetails() {
         </div>
       </section>
 
-      <MenuCard href="/pedidos" icon="pedidos" title="Tus pedidos" description="Lo que has pedido y en qué va." />
-      <MenuCard href="/favoritos" icon="favoritos" title="Tus favoritos" description="Los productos que guardaste." />
-      {hasStore ? (
-        <MenuCard href="/tienda" icon="tienda" title="Mi tienda" description="Tus productos, tu perfil y tus ventas." />
-      ) : (
-        <MenuCard href="/tienda" icon="vender" title="Vende aquí" description="Registra tu emprendimiento." />
+      <Link
+        href="/pedidos"
+        className="panel flex items-center justify-between rounded-[28px] p-6 transition-transform hover:-translate-y-0.5"
+      >
+        <span className="flex items-center gap-3">
+          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-subtle">
+              <Icon3D name="pedidos" className="h-8 w-8" />
+            </span>
+          <span className="font-display text-lg font-bold">Tus pedidos</span>
+        </span>
+        <span className="text-xl font-bold text-foreground-soft">→</span>
+      </Link>
+
+      <Link
+        href="/favoritos"
+        className="panel flex items-center justify-between rounded-[28px] p-6 transition-transform hover:-translate-y-0.5"
+      >
+        <span className="flex items-center gap-3">
+          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-subtle">
+              <Icon3D name="favoritos" className="h-8 w-8" />
+            </span>
+          <span className="font-display text-lg font-bold">Tus favoritos</span>
+        </span>
+        <span className="text-xl font-bold text-foreground-soft">→</span>
+      </Link>
+
+      {hasStore && (
+        <Link
+          href="/tienda"
+          className="panel flex items-center justify-between rounded-[28px] border-primary/40 p-6 transition-transform hover:-translate-y-0.5"
+        >
+          <span className="flex items-center gap-3">
+            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-subtle">
+              <Icon3D name="tienda" className="h-8 w-8" />
+            </span>
+            <span className="font-display text-lg font-bold">Mi tienda</span>
+          </span>
+          <span className="text-xl font-bold text-foreground-soft">→</span>
+        </Link>
       )}
+
       {isAdmin && (
-        <MenuCard href="/admin" icon="ajustes" title="Administración" description="Aprueba tiendas y revisa los pedidos." />
+        <Link
+          href="/admin"
+          className="panel flex items-center justify-between rounded-[28px] border-primary/40 p-6 transition-transform hover:-translate-y-0.5"
+        >
+          <span className="flex items-center gap-3">
+            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-subtle">
+              <Icon3D name="ajustes" className="h-8 w-8" />
+            </span>
+            <span className="font-display text-lg font-bold">Administración</span>
+          </span>
+          <span className="text-xl font-bold text-foreground-soft">→</span>
+        </Link>
       )}
 
       <section className="panel rounded-[28px] p-6">
