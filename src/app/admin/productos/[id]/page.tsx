@@ -5,8 +5,7 @@ import { deleteProduct } from "@/app/admin/actions";
 import { DeleteButton } from "@/components/admin/delete-button";
 import { ProductForm } from "@/components/admin/product-form";
 import { requireAdmin } from "@/lib/admin";
-import { getProducts } from "@/lib/products";
-import { getVentures } from "@/lib/ventures";
+import { getProducts, getVentures } from "@/lib/catalog";
 
 type Props = { params: Promise<{ id: string }> };
 

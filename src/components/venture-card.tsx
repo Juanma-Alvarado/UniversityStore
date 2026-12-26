@@ -10,14 +10,15 @@ export function VentureCard({ venture, index }: { venture: Venture; index?: numb
       className={`card-glow group relative block aspect-[10/9] overflow-hidden rounded-[28px] bg-primary-tint ${
         index !== undefined ? "animate-rise" : ""
       }`}
-      style={index !== undefined ? { animationDelay: `${index * 110}ms` } : undefined}
+      style={index !== undefined ? { animationDelay: `${index * 60}ms` } : undefined}
     >
       {venture.image_url ? (
         <Image
           src={venture.image_url}
           alt={`Foto de ${venture.name}`}
           fill
-          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+          sizes="(min-width: 1152px) 360px, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, 100vw"
+          loading={index !== undefined && index < 3 ? "eager" : "lazy"}
           className="object-cover transition-transform duration-700 group-hover:scale-105"
         />
       ) : null}

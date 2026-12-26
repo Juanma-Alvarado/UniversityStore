@@ -3,8 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { requireAdmin } from "@/lib/admin";
 import { countOpenOrders } from "@/lib/orders";
-import { formatPrice, getProducts } from "@/lib/products";
-import { getVentures } from "@/lib/ventures";
+import { getProducts, getVentures } from "@/lib/catalog";
+import { formatPrice } from "@/lib/products";
 
 export default function AdminPage() {
   return (

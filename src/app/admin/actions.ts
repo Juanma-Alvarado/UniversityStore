@@ -1,6 +1,7 @@
 "use server";
 
-import { refresh } from "next/cache";
+import { refresh, updateTag } from "next/cache";
+import { CATALOG_TAG } from "@/lib/catalog";
 import { redirect } from "next/navigation";
 import { requireAdmin, slugify } from "@/lib/admin";
 
@@ -59,6 +60,7 @@ export async function saveProduct(_prev: AdminFormState, formData: FormData): Pr
     : await supabase.from("products").insert(row);
   if (error) return { ok: false, message: friendlyError(error.message) };
 
+  updateTag(CATALOG_TAG);
   refresh();
   redirect("/admin");
 }
@@ -67,6 +69,7 @@ export async function deleteProduct(id: string): Promise<AdminFormState> {
   const { supabase } = await requireAdmin();
   const { error } = await supabase.from("products").delete().eq("id", id);
   if (error) return { ok: false, message: "No se pudo eliminar." };
+  updateTag(CATALOG_TAG);
   refresh();
   redirect("/admin");
 }
@@ -112,6 +115,7 @@ export async function saveVenture(_prev: AdminFormState, formData: FormData): Pr
     : await supabase.from("ventures").insert(row);
   if (error) return { ok: false, message: friendlyError(error.message) };
 
+  updateTag(CATALOG_TAG);
   refresh();
   redirect("/admin");
 }
@@ -121,6 +125,7 @@ export async function deleteVenture(id: string): Promise<AdminFormState> {
   // Sus productos no se borran: quedan sin emprendimiento (on delete set null).
   const { error } = await supabase.from("ventures").delete().eq("id", id);
   if (error) return { ok: false, message: "No se pudo eliminar." };
+  updateTag(CATALOG_TAG);
   refresh();
   redirect("/admin");
 }
@@ -144,6 +149,7 @@ export async function setOrderStatus(orderId: string, status: OrderTarget): Prom
     };
   }
 
+  updateTag(CATALOG_TAG);
   refresh();
   return { ok: true, message: "Pedido actualizado." };
 }

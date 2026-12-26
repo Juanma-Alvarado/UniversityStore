@@ -5,7 +5,29 @@ import Image from "next/image";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 
 const MAX_BYTES = 8 * 1024 * 1024;
+const MAX_SIDE = 1600;
 const TYPES = ["image/jpeg", "image/png", "image/webp"];
+
+/**
+ * Achica la foto a 1600 px y la pasa a WebP antes de subirla: las del celular
+ * pesan varios MB y harían lenta la tienda. Si el navegador no puede (Safari
+ * viejo no genera WebP), devuelve la original.
+ */
+async function shrink(file: File): Promise<Blob> {
+  try {
+    const bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
+    const scale = Math.min(1, MAX_SIDE / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(bitmap.width * scale);
+    canvas.height = Math.round(bitmap.height * scale);
+    canvas.getContext("2d")!.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    bitmap.close();
+    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/webp", 0.85));
+    return blob && blob.type === "image/webp" && blob.size < file.size ? blob : file;
+  } catch {
+    return file;
+  }
+}
 
 /**
  * Sube la foto directo del navegador a Supabase Storage (bucket "catalog") con
@@ -26,18 +48,19 @@ export function ImageUpload({ folder, initialUrl }: { folder: string; initialUrl
       setMessage("Usa una foto JPG, PNG o WebP.");
       return;
     }
-    if (file.size > MAX_BYTES) {
+
+    setStatus("uploading");
+    setMessage("");
+    const photo = await shrink(file);
+    if (photo.size > MAX_BYTES) {
       setStatus("error");
       setMessage("La foto pesa más de 8 MB.");
       return;
     }
-
-    setStatus("uploading");
-    setMessage("");
-    const ext = file.type.split("/")[1].replace("jpeg", "jpg");
+    const ext = photo.type.split("/")[1].replace("jpeg", "jpg");
     const path = `${folder}/${crypto.randomUUID()}.${ext}`;
     const storage = getSupabaseBrowserClient().storage.from("catalog");
-    const { error } = await storage.upload(path, file, { contentType: file.type });
+    const { error } = await storage.upload(path, photo, { contentType: photo.type, cacheControl: "31536000" });
     if (error) {
       setStatus("error");
       setMessage("No se pudo subir la foto. ¿Sigues con la sesión iniciada?");

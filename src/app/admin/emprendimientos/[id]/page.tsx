@@ -5,7 +5,7 @@ import { deleteVenture } from "@/app/admin/actions";
 import { DeleteButton } from "@/components/admin/delete-button";
 import { VentureForm } from "@/components/admin/venture-form";
 import { requireAdmin } from "@/lib/admin";
-import { getVentureById } from "@/lib/ventures";
+import { getVentureById } from "@/lib/catalog";
 
 type Props = { params: Promise<{ id: string }> };
 

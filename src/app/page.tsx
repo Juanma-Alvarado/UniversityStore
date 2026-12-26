@@ -2,9 +2,9 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { ProductCard } from "@/components/product-card";
 import { ProductGridSkeleton } from "@/components/product-grid-skeleton";
-import { getProducts } from "@/lib/products";
+import { getProducts } from "@/lib/catalog";
 import { SITE_NAME } from "@/lib/site";
-import { PRODUCT_GRID } from "@/lib/ui";
+import { EAGER_CARDS, PRODUCT_GRID } from "@/lib/ui";
 
 export default function Home() {
   return (
@@ -118,7 +118,7 @@ async function FeaturedProducts() {
   return (
     <div className={PRODUCT_GRID}>
       {products.map((product, i) => (
-        <ProductCard key={product.id} product={product} index={i} />
+        <ProductCard key={product.id} product={product} index={i} eager={i < EAGER_CARDS} />
       ))}
     </div>
   );

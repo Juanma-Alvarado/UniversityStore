@@ -1,3 +1,5 @@
+import { revalidateTag } from "next/cache";
+import { CATALOG_TAG } from "@/lib/catalog";
 import { applyTransaction, verifyEvent } from "@/lib/wompi";
 
 // Wompi avisa acá cuando una transacción cambia de estado. Cualquier respuesta
@@ -18,6 +20,8 @@ export async function POST(request: Request) {
   if (event.event === "transaction.updated" && event.data?.transaction) {
     try {
       await applyTransaction(event.data.transaction);
+      // Un pago aprobado descuenta stock.
+      revalidateTag(CATALOG_TAG, { expire: 0 });
     } catch (err) {
       console.error("[wompi] no se pudo aplicar la transacción", event.data.transaction.id, err);
       return new Response("No se pudo actualizar el pedido", { status: 500 });

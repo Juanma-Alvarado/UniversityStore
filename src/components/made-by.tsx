@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { WhatsAppButton } from "@/components/whatsapp-button";
-import { getVentureById } from "@/lib/ventures";
+import { getVentureById } from "@/lib/catalog";
 
 /** "Hecho por…" en la ficha del producto: lleva a la historia del emprendimiento. */
 export async function MadeBy({ ventureId, productName }: { ventureId: string; productName: string }) {

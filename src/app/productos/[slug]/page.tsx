@@ -8,12 +8,19 @@ import { FavoriteButton } from "@/components/favorite-button";
 import { MadeBy, MadeBySkeleton } from "@/components/made-by";
 import { WhatsAppButton } from "@/components/whatsapp-button";
 import { ProductReviews, ProductReviewsSkeleton } from "@/components/product-reviews";
-import { formatPrice, getProductBySlug } from "@/lib/products";
+import { getProductBySlug, getProducts } from "@/lib/catalog";
+import { formatPrice } from "@/lib/products";
 import { STORE_WHATSAPP } from "@/lib/site";
 
 type Props = {
   params: Promise<{ slug: string }>;
 };
+
+export async function generateStaticParams() {
+  const products = await getProducts();
+  // Next exige al menos uno; con el catálogo vacío, un slug que da 404.
+  return products.length > 0 ? products.map(({ slug }) => ({ slug })) : [{ slug: "_" }];
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
@@ -71,7 +78,7 @@ async function ProductDetail({ params }: Props) {
               fill
               sizes="(min-width: 640px) 50vw, 100vw"
               className="object-cover"
-              priority
+              preload
             />
           ) : null}
           <span className="absolute left-3 top-3 rounded-full bg-yellow px-3 py-1 text-xs font-extrabold uppercase tracking-wide text-ink">

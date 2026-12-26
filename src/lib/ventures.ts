@@ -1,6 +1,4 @@
-import { cache } from "react";
-import { supabase } from "@/lib/supabase";
-import { PRODUCT_SELECT, type Product } from "@/lib/products";
+import { catalogImage } from "@/lib/images";
 
 export type Venture = {
   id: string;
@@ -16,47 +14,9 @@ export type Venture = {
   created_at: string;
 };
 
-export async function getVentures(): Promise<Venture[]> {
-  const { data, error } = await supabase
-    .from("ventures")
-    .select("*")
-    .order("created_at", { ascending: true });
-
-  if (error) throw error;
-  return data ?? [];
-}
-
-export const getVentureBySlug = cache(async (slug: string): Promise<Venture | null> => {
-  const { data, error } = await supabase
-    .from("ventures")
-    .select("*")
-    .eq("slug", slug)
-    .maybeSingle();
-
-  if (error) throw error;
-  return data;
-});
-
-export async function getVentureById(id: string): Promise<Venture | null> {
-  const { data, error } = await supabase
-    .from("ventures")
-    .select("*")
-    .eq("id", id)
-    .maybeSingle();
-
-  if (error) throw error;
-  return data;
-}
-
-export async function getVentureProducts(ventureId: string): Promise<Product[]> {
-  const { data, error } = await supabase
-    .from("products")
-    .select(PRODUCT_SELECT)
-    .eq("venture_id", ventureId)
-    .order("created_at", { ascending: true });
-
-  if (error) throw error;
-  return data ?? [];
+/** Descarta la foto si next/image no la puede mostrar (ver catalogImage). */
+export function withSafeImage(venture: Venture): Venture {
+  return { ...venture, image_url: catalogImage(venture.image_url) };
 }
 
 /** La historia se guarda como texto plano con párrafos separados por una línea en blanco. */

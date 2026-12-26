@@ -7,17 +7,18 @@ import { ProductCard } from "@/components/product-card";
 import { PRODUCT_GRID } from "@/lib/ui";
 import { ProductGridSkeleton } from "@/components/product-grid-skeleton";
 import { WhatsAppButton } from "@/components/whatsapp-button";
-import {
-  creditUrl,
-  getVentureBySlug,
-  getVentureProducts,
-  storyParagraphs,
-  type Venture,
-} from "@/lib/ventures";
+import { getVentureBySlug, getVentureProducts, getVentures } from "@/lib/catalog";
+import { creditUrl, storyParagraphs, type Venture } from "@/lib/ventures";
 
 type Props = {
   params: Promise<{ slug: string }>;
 };
+
+export async function generateStaticParams() {
+  const ventures = await getVentures();
+  // Next exige al menos uno; con el catálogo vacío, un slug que da 404.
+  return ventures.length > 0 ? ventures.map(({ slug }) => ({ slug })) : [{ slug: "_" }];
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
@@ -124,7 +125,7 @@ function VentureHero({ venture }: { venture: Venture }) {
             fill
             sizes="(min-width: 1024px) 64rem, 100vw"
             className="object-cover"
-            priority
+            preload
           />
         ) : null}
         <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />

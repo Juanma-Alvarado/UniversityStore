@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { VentureCard, VentureGridSkeleton } from "@/components/venture-card";
-import { getVentures } from "@/lib/ventures";
+import { getVentures } from "@/lib/catalog";
 
 export const metadata = {
   title: "Emprendimientos",

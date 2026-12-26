@@ -9,8 +9,17 @@ import { SITE_NAME } from "@/lib/site";
  * Card de vitrina: foto, "+" verde en la esquina, precio, nombre y quién lo hace.
  * `index` activa la entrada escalonada (home, emprendimientos). En /productos no
  * se pasa: ahí las cards ya se animan con View Transitions al filtrar.
+ * `eager`: la foto se ve al abrir la página, así que no espera a la carga diferida.
  */
-export function ProductCard({ product, index }: { product: Product; index?: number }) {
+export function ProductCard({
+  product,
+  index,
+  eager = false,
+}: {
+  product: Product;
+  index?: number;
+  eager?: boolean;
+}) {
   const availabilityBadge = product.made_to_order
     ? "Por pedido"
     : product.stock > 0
@@ -20,7 +29,7 @@ export function ProductCard({ product, index }: { product: Product; index?: numb
   return (
     <article
       className={`group relative flex flex-col ${index !== undefined ? "animate-rise" : ""}`}
-      style={index !== undefined ? { animationDelay: `${index * 70}ms` } : undefined}
+      style={index !== undefined ? { animationDelay: `${index * 40}ms` } : undefined}
     >
       <Link href={`/productos/${product.slug}`} className="flex flex-col gap-1">
         <div className="relative mb-2 aspect-square w-full overflow-hidden rounded-[20px] bg-subtle">
@@ -29,7 +38,9 @@ export function ProductCard({ product, index }: { product: Product; index?: numb
               src={product.image_url}
               alt={product.name}
               fill
-              sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw"
+              sizes="(min-width: 1152px) 210px, (min-width: 1024px) 19vw, (min-width: 640px) 31vw, 46vw"
+              loading={eager ? "eager" : "lazy"}
+              fetchPriority={eager ? "high" : "auto"}
               className="object-cover transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none"
             />
           ) : null}

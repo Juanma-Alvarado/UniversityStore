@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
-import { getProducts } from "@/lib/products";
+import { getProducts, getVentures } from "@/lib/catalog";
 import { SITE_URL } from "@/lib/site";
-import { getVentures } from "@/lib/ventures";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [products, ventures] = await Promise.all([getProducts(), getVentures()]);

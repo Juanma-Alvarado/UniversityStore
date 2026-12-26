@@ -1,5 +1,4 @@
-import { cache } from "react";
-import { supabase } from "@/lib/supabase";
+import { catalogImage } from "@/lib/images";
 
 export type Product = {
   id: string;
@@ -22,26 +21,14 @@ export type ProductVenture = { slug: string; name: string; image_url: string | n
 
 export const PRODUCT_SELECT = "*, venture:ventures(slug, name, image_url)";
 
-export async function getProducts(): Promise<Product[]> {
-  const { data, error } = await supabase
-    .from("products")
-    .select(PRODUCT_SELECT)
-    .order("created_at", { ascending: true });
-
-  if (error) throw error;
-  return data ?? [];
+/** Descarta las fotos que next/image no puede mostrar (ver catalogImage). */
+export function withSafeImages(product: Product): Product {
+  return {
+    ...product,
+    image_url: catalogImage(product.image_url),
+    venture: product.venture && { ...product.venture, image_url: catalogImage(product.venture.image_url) },
+  };
 }
-
-export const getProductBySlug = cache(async (slug: string): Promise<Product | null> => {
-  const { data, error } = await supabase
-    .from("products")
-    .select(PRODUCT_SELECT)
-    .eq("slug", slug)
-    .maybeSingle();
-
-  if (error) throw error;
-  return data;
-});
 
 export function formatPrice(price: number, currency: string): string {
   return new Intl.NumberFormat("es-CO", {
