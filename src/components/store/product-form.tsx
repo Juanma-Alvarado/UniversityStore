@@ -5,7 +5,7 @@ import { saveProduct } from "@/app/tienda/actions";
 import { Field, SubmitRow } from "@/components/store/form-bits";
 import { ImageUpload } from "@/components/store/image-upload";
 import { useFormState } from "@/components/store/use-form-state";
-import { CATEGORIES } from "@/lib/categories";
+import { CATEGORY_GROUPS } from "@/lib/categories";
 import type { Product } from "@/lib/products";
 
 export function ProductForm({
@@ -43,10 +43,14 @@ export function ProductForm({
             <option value="" disabled>
               Elige una
             </option>
-            {CATEGORIES.map((c) => (
-              <option key={c} value={c}>
-                {c}
-              </option>
+            {CATEGORY_GROUPS.map(([group, categories]) => (
+              <optgroup key={group} label={group}>
+                {categories.map((c) => (
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
+                ))}
+              </optgroup>
             ))}
           </select>
         </Field>

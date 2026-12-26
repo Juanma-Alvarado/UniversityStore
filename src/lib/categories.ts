@@ -1,39 +1,64 @@
-// Pocas categorías amplias, a propósito: una por cada tipo de producto llenaría la
-// home de tarjetas. Las tiendas eligen de esta lista, no escriben la suya. Antes de
-// agregar una, ver si cabe en un grupo que ya existe.
+// Las tiendas eligen la categoría de esta lista (no escriben la suya). Mientras hay
+// pocas en uso se muestran por separado; cuando son demasiadas, se juntan por grupo.
 const GROUPS = {
-  "Ropa y calzado": ["ropa", "calzado", "camisetas", "zapatos"],
-  "Comida y bebidas": ["comida", "bebidas", "postres", "snacks"],
-  "Flores y regalos": ["flores", "detalles", "regalos", "decoracion"],
-  "Accesorios y belleza": ["accesorios", "belleza", "joyeria", "bolsos"],
-  "Estudio y tecnología": ["papeleria", "tecnologia", "libros"],
-  Otros: [],
-} as const satisfies Record<string, readonly string[]>;
+  "Ropa y calzado": ["Ropa", "Calzado"],
+  "Comida y bebidas": ["Comida", "Bebidas", "Postres"],
+  "Flores y regalos": ["Flores", "Detalles", "Decoración"],
+  "Accesorios y belleza": ["Accesorios", "Belleza"],
+  "Estudio y tecnología": ["Papelería", "Tecnología"],
+  Otros: ["Otros"],
+} as const;
 
-export type Category = keyof typeof GROUPS;
+export type CategoryGroup = keyof typeof GROUPS;
+export type Category = (typeof GROUPS)[CategoryGroup][number];
 
-/** En el orden en que se muestran. */
-export const CATEGORIES = Object.keys(GROUPS) as Category[];
+/** Con más categorías en uso que estas, la home y el catálogo las agrupan. */
+const MAX_SEPARATE = 6;
+
+export const CATEGORY_GROUPS = Object.entries(GROUPS) as [CategoryGroup, readonly Category[]][];
+const CATEGORIES = CATEGORY_GROUPS.flatMap(([, categories]) => categories);
 
 const normalize = (text: string) =>
   text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 
-/**
- * El grupo de una categoría. Los productos cargados antes guardan la vieja
- * ("Ropa", "Calzado") y así caen en su grupo sin tocar la base; también sirve
- * para los links viejos (?category=Ropa).
- */
-export function categoryGroup(category: string): Category {
-  const key = normalize(category);
-  return (
-    CATEGORIES.find(
-      (group) => normalize(group) === key || (GROUPS[group] as readonly string[]).includes(key),
-    ) ?? "Otros"
+/** La categoría de la lista que corresponde a un texto; lo que no esté en ella es "Otros". */
+export function parseCategory(text: string): Category {
+  return CATEGORIES.find((c) => normalize(c) === normalize(text)) ?? "Otros";
+}
+
+/** ¿Un producto de `category` entra en el filtro? `filter` puede ser una categoría o un grupo. */
+export function inCategory(category: Category, filter: string): boolean {
+  if (normalize(category) === normalize(filter)) return true;
+  return CATEGORY_GROUPS.some(
+    ([group, categories]) => normalize(group) === normalize(filter) && categories.includes(category),
   );
 }
 
-/** Los grupos que tienen al menos un producto, en orden. */
-export function categoriesOf(products: { category: Category }[]): Category[] {
-  const used = new Set(products.map((p) => p.category));
-  return CATEGORIES.filter((c) => used.has(c));
+/**
+ * Cuál de las categorías mostradas corresponde a la de la URL. Un link a "Ropa"
+ * sigue sirviendo cuando ya se muestra "Ropa y calzado".
+ */
+export function activeCategory(filter: string, shown: string[]): string {
+  const exact = shown.find((label) => normalize(label) === normalize(filter));
+  if (exact) return exact;
+  const category = CATEGORIES.find((c) => normalize(c) === normalize(filter));
+  return (category && shown.find((label) => inCategory(category, label))) ?? filter;
+}
+
+export type CategoryOption = { label: Category | CategoryGroup; /** La que presta su ícono. */ icon: Category };
+
+/**
+ * Las categorías que se muestran: solo las que tienen productos. Se agrupan
+ * únicamente si pasan de MAX_SEPARATE, y aun así una que esté sola en su grupo
+ * conserva su nombre ("Comida", no "Comida y bebidas").
+ */
+export function categoryOptions(products: { category: Category }[]): CategoryOption[] {
+  const inUse = new Set(products.map((p) => p.category));
+  const groupThem = inUse.size > MAX_SEPARATE;
+
+  return CATEGORY_GROUPS.flatMap<CategoryOption>(([group, categories]) => {
+    const used = categories.filter((c) => inUse.has(c));
+    if (groupThem && used.length > 1) return [{ label: group, icon: used[0] }];
+    return used.map((c) => ({ label: c, icon: c }));
+  });
 }

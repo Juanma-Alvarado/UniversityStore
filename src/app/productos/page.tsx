@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { CategoryCatalog } from "@/components/category-catalog";
 import { ProductCard } from "@/components/product-card";
 import { ProductGridSkeleton } from "@/components/product-grid-skeleton";
-import { categoriesOf } from "@/lib/categories";
+import { categoryOptions } from "@/lib/categories";
 import { getProducts } from "@/lib/catalog";
 import { EAGER_CARDS } from "@/lib/ui";
 
@@ -35,7 +35,7 @@ async function Catalog({ searchParams }: Props) {
   // arme en cada visita, ya filtrada y con las fotos en el HTML; sin esto solo
   // llegaría el esqueleto y las fotos esperarían a que cargue el JavaScript.
   await searchParams;
-  const categories = categoriesOf(products);
+  const categories = categoryOptions(products).map((c) => c.label);
 
   return (
     <CategoryCatalog

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { CATEGORY_ICONS, Icon3D } from "@/components/icon-3d";
 import { ProductCard } from "@/components/product-card";
 import { ProductGridSkeleton } from "@/components/product-grid-skeleton";
-import { categoriesOf } from "@/lib/categories";
+import { categoryOptions } from "@/lib/categories";
 import { getProducts } from "@/lib/catalog";
 import { SITE_NAME } from "@/lib/site";
 import { EAGER_CARDS, PRODUCT_GRID } from "@/lib/ui";
@@ -31,14 +31,14 @@ const TILE_GRID = "grid grid-cols-3 gap-3 sm:grid-cols-5 lg:grid-cols-6";
 
 async function CategoryTiles() {
   const products = await getProducts();
-  const categories = categoriesOf(products);
+  const categories = categoryOptions(products);
 
   const tiles = [
-    ...categories.map((c) => ({
-      key: c,
-      label: c,
-      icon: CATEGORY_ICONS[c],
-      href: `/productos?category=${encodeURIComponent(c)}`,
+    ...categories.map(({ label, icon }) => ({
+      key: label,
+      label,
+      icon: CATEGORY_ICONS[icon],
+      href: `/productos?category=${encodeURIComponent(label)}`,
     })),
     { key: "todo", label: "Todo", icon: "todo" as const, href: "/productos" },
     { key: "emprendimientos", label: "Tiendas", icon: "tienda" as const, href: "/emprendimientos" },
@@ -70,7 +70,7 @@ async function CategoryTiles() {
 function CategoryTilesSkeleton() {
   return (
     <div className={TILE_GRID}>
-      {Array.from({ length: 5 }).map((_, i) => (
+      {Array.from({ length: 6 }).map((_, i) => (
         <div key={i} className="aspect-[5/6] sm:aspect-[9/10] animate-pulse rounded-[24px] bg-subtle" />
       ))}
     </div>

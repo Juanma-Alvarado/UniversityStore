@@ -1,16 +1,23 @@
 import Image, { type StaticImageData } from "next/image";
 import accesorios from "@/assets/icons/accesorios.webp";
 import ajustes from "@/assets/icons/ajustes.webp";
+import bebidas from "@/assets/icons/bebidas.webp";
+import belleza from "@/assets/icons/belleza.webp";
+import calzado from "@/assets/icons/calzado.webp";
 import comida from "@/assets/icons/comida.webp";
 import corazonVerde from "@/assets/icons/corazon-verde.webp";
 import correo from "@/assets/icons/correo.webp";
+import decoracion from "@/assets/icons/decoracion.webp";
 import detalles from "@/assets/icons/detalles.webp";
 import favoritos from "@/assets/icons/favoritos.webp";
+import flores from "@/assets/icons/flores.webp";
 import luna from "@/assets/icons/luna.webp";
 import papeleria from "@/assets/icons/papeleria.webp";
 import pedidos from "@/assets/icons/pedidos.webp";
+import postres from "@/assets/icons/postres.webp";
 import ropa from "@/assets/icons/ropa.webp";
 import sol from "@/assets/icons/sol.webp";
+import tecnologia from "@/assets/icons/tecnologia.webp";
 import tienda from "@/assets/icons/tienda.webp";
 import todo from "@/assets/icons/todo.webp";
 import vender from "@/assets/icons/vender.webp";
@@ -21,16 +28,23 @@ import type { Category } from "@/lib/categories";
 const ICONS = {
   accesorios,
   ajustes,
+  bebidas,
+  belleza,
+  calzado,
   comida,
   corazonVerde,
   correo,
+  decoracion,
   detalles,
   favoritos,
+  flores,
   luna,
   papeleria,
   pedidos,
+  postres,
   ropa,
   sol,
+  tecnologia,
   tienda,
   todo,
   vender,
@@ -45,10 +59,17 @@ export function Icon3D({ name, className = "h-10 w-10" }: { name: IconName; clas
 }
 
 export const CATEGORY_ICONS: Record<Category, IconName> = {
-  "Ropa y calzado": "ropa",
-  "Comida y bebidas": "comida",
-  "Flores y regalos": "detalles",
-  "Accesorios y belleza": "accesorios",
-  "Estudio y tecnología": "papeleria",
+  Ropa: "ropa",
+  Calzado: "calzado",
+  Comida: "comida",
+  Bebidas: "bebidas",
+  Postres: "postres",
+  Flores: "flores",
+  Detalles: "detalles",
+  Decoración: "decoracion",
+  Accesorios: "accesorios",
+  Belleza: "belleza",
+  Papelería: "papeleria",
+  Tecnología: "tecnologia",
   Otros: "pedidos",
 };
