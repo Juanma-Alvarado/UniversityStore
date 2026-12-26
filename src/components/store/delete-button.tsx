@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import type { AdminFormState } from "@/app/admin/actions";
+import type { FormState } from "@/lib/form-state";
 
 /** Eliminar en dos pasos (sin ventanas emergentes): primero pide confirmar. */
 export function DeleteButton({
@@ -11,7 +11,7 @@ export function DeleteButton({
 }: {
   label: string;
   warning: string;
-  onDelete: () => Promise<AdminFormState>;
+  onDelete: () => Promise<FormState>;
 }) {
   const [confirming, setConfirming] = useState(false);
   const [error, setError] = useState("");

@@ -6,6 +6,23 @@ import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import { safeNextPath } from "@/lib/safe-next";
 
 type Mode = "login" | "signup";
+type Variant = "customer" | "store";
+
+/** Misma cuenta por debajo; cambian los textos y a dónde llega después de entrar. */
+const COPY: Record<Variant, { home: string; signupTab: string; login: [string, string]; signup: [string, string] }> = {
+  customer: {
+    home: "/cuenta",
+    signupTab: "Crear cuenta",
+    login: ["¡Hola de nuevo!", "Entra para ver tus favoritos y tus pedidos."],
+    signup: ["Únete", "Guarda favoritos, deja reseñas y sigue tus pedidos."],
+  },
+  store: {
+    home: "/tienda",
+    signupTab: "Registrar tienda",
+    login: ["Entra a tu tienda", "Maneja tus productos, tu perfil y tus pedidos."],
+    signup: ["Vende aquí", "Crea tu cuenta y en el siguiente paso registras tu tienda."],
+  },
+};
 
 const ERRORS: Record<string, string> = {
   "Invalid login credentials": "Email o contraseña incorrectos.",
@@ -24,10 +41,11 @@ function translate(message: string) {
   return message;
 }
 
-export function AuthForm() {
+export function AuthForm({ variant = "customer" }: { variant?: Variant }) {
+  const copy = COPY[variant];
   const router = useRouter();
   const searchParams = useSearchParams();
-  const next = safeNextPath(searchParams.get("next"));
+  const next = safeNextPath(searchParams.get("next"), copy.home);
   const [mode, setMode] = useState<Mode>("login");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(
@@ -120,23 +138,21 @@ export function AuthForm() {
               mode === m ? "bg-primary text-white" : "text-foreground-soft"
             }`}
           >
-            {m === "login" ? "Ingresar" : "Crear cuenta"}
+            {m === "login" ? "Ingresar" : copy.signupTab}
           </button>
         ))}
       </div>
 
       <h1 className="mb-1 font-display text-4xl font-extrabold tracking-tight">
-        {isLogin ? "¡Hola de nuevo!" : "Únete"}
+        {copy[mode][0]}
       </h1>
       <p className="mb-6 text-sm text-foreground-soft">
-        {isLogin
-          ? "Entra para ver tus favoritos y tus pedidos."
-          : "Guarda favoritos, deja reseñas y sigue tus pedidos."}
+        {copy[mode][1]}
       </p>
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-3">
         {!isLogin && (
-          <Field label="Nombre" name="displayName" autoComplete="name" required />
+          <Field label="Tu nombre" name="displayName" autoComplete="name" required />
         )}
         <Field label="Email" name="email" type="email" autoComplete="email" required />
         <Field

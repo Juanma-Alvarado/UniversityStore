@@ -31,7 +31,8 @@ async function shrink(file: File): Promise<Blob> {
 
 /**
  * Sube la foto directo del navegador a Supabase Storage (bucket "catalog") con
- * la sesión del admin, y deja la URL pública en un input oculto `image_url`.
+ * la sesión de la tienda, en su carpeta (`folder` = id de la tienda; la base no
+ * acepta otra),, y deja la URL pública en un input oculto `image_url`.
  * Así la foto no pasa por el servidor (Vercel limita el cuerpo a ~4,5 MB).
  */
 export function ImageUpload({ folder, initialUrl }: { folder: string; initialUrl: string | null }) {

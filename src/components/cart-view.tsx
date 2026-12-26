@@ -11,7 +11,7 @@ type CheckoutMode = "wompi" | "whatsapp";
 
 // El pedido enviado sobrevive a una recarga mientras la pestaña siga abierta:
 // el carrito ya se vació y los links de WhatsApp solo viven aquí.
-const SENT_KEY = "universitystore-whatsapp-order";
+const SENT_KEY = "universitystore-whatsapp-orders";
 
 export function CartView({ checkoutMode }: { checkoutMode: CheckoutMode }) {
   const { items, subtotal, setQuantity, removeItem, clear } = useCart();
@@ -213,20 +213,20 @@ export function CartView({ checkoutMode }: { checkoutMode: CheckoutMode }) {
 
 function SentOrder({ order, onDone }: { order: WhatsAppOrder; onDone: () => void }) {
   const [opened, setOpened] = useState<Set<string>>(new Set());
-  const reference = order.orderId.slice(0, 8).toUpperCase();
   const several = order.groups.length > 1;
 
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-10">
       <span className="rounded-full bg-yellow px-3 py-1 text-xs font-extrabold uppercase tracking-wide text-ink">
-        Pedido #{reference}
+        {several ? `${order.groups.length} pedidos` : `Pedido #${order.groups[0].reference}`}
       </span>
       <h1 className="page-title mt-5">
-        ¡Tu pedido está <span className="text-primary">listo</span>!
+        {several ? "¡Tus pedidos están " : "¡Tu pedido está "}
+        <span className="text-primary">{several ? "listos" : "listo"}</span>!
       </h1>
       <p className="mt-2 max-w-md text-foreground-soft">
         {several
-          ? `Tu carrito tiene productos de ${order.groups.length} emprendimientos. Envía el mensaje a cada uno para coordinar el pago y la entrega.`
+          ? `Tu carrito tiene productos de ${order.groups.length} emprendimientos: es un pedido para cada uno. Envía el mensaje a cada uno para coordinar el pago y la entrega.`
           : "Envía el mensaje por WhatsApp para coordinar el pago y la entrega."}
       </p>
 
@@ -241,6 +241,7 @@ function SentOrder({ order, onDone }: { order: WhatsAppOrder; onDone: () => void
               <div className="flex flex-col">
                 <span className="font-display text-lg font-extrabold">{group.recipient}</span>
                 <span className="text-sm text-foreground-soft">
+                  {several && `#${group.reference} · `}
                   {group.itemCount} {group.itemCount === 1 ? "producto" : "productos"} ·{" "}
                   {formatPrice(group.total, group.currency)}
                 </span>

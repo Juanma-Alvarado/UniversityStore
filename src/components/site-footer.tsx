@@ -9,7 +9,7 @@ export function SiteFooter() {
           Hecho con 💚 por estudiantes ·{" "}
           <span className="font-display font-extrabold text-primary">{SITE_NAME}</span>
         </p>
-        <nav aria-label="Secciones" className="flex gap-5 font-bold">
+        <nav aria-label="Secciones" className="flex flex-wrap justify-center gap-x-5 gap-y-2 font-bold">
           <Link href="/productos" className="hover:text-foreground">
             Productos
           </Link>
@@ -18,6 +18,9 @@ export function SiteFooter() {
           </Link>
           <Link href="/pedidos" className="hover:text-foreground">
             Mis pedidos
+          </Link>
+          <Link href="/tienda" className="text-primary hover:text-foreground">
+            Vende en {SITE_NAME}
           </Link>
         </nav>
       </div>

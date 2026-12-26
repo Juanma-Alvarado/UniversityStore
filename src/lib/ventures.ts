@@ -1,5 +1,8 @@
 import { catalogImage } from "@/lib/images";
 
+/** pending: en revisión · suspended: rechazada o suspendida. Al público solo le llegan las approved. */
+export type VentureStatus = "pending" | "approved" | "suspended";
+
 export type Venture = {
   id: string;
   slug: string;
@@ -11,6 +14,7 @@ export type Venture = {
   image_credit_url: string | null;
   instagram: string | null;
   whatsapp: string | null;
+  status: VentureStatus;
   created_at: string;
 };
 

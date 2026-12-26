@@ -64,16 +64,19 @@ async function VentureDetail({ params }: Props) {
       <VentureHero venture={venture} />
 
       <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-[1fr_16rem]">
-        <section>
-          <h2 className="mb-4 font-display text-2xl font-extrabold">
-            Detrás de {venture.name}
-          </h2>
-          <div className="flex max-w-prose flex-col gap-4 leading-relaxed text-foreground-soft">
-            {storyParagraphs(venture.story).map((paragraph, i) => (
-              <p key={i}>{paragraph}</p>
-            ))}
-          </div>
-        </section>
+        {/* Una tienda nueva puede no haber escrito su historia todavía. */}
+        {venture.story && (
+          <section>
+            <h2 className="mb-4 font-display text-2xl font-extrabold">
+              Detrás de {venture.name}
+            </h2>
+            <div className="flex max-w-prose flex-col gap-4 leading-relaxed text-foreground-soft">
+              {storyParagraphs(venture.story).map((paragraph, i) => (
+                <p key={i}>{paragraph}</p>
+              ))}
+            </div>
+          </section>
+        )}
 
         {(venture.whatsapp || venture.instagram) && (
           <aside className="flex flex-col gap-4 self-start rounded-[22px] bg-primary-tint p-5">

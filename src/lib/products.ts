@@ -11,9 +11,10 @@ export type Product = {
   stock: number;
   made_to_order: boolean;
   category: string;
+  /** null solo en una base sin la migración store_accounts. */
   venture_id: string | null;
   created_at: string;
-  /** Quién lo hace (nombre y foto para la card). null en los productos propios. */
+  /** Quién lo hace (nombre y foto para la card). */
   venture?: ProductVenture | null;
 };
 

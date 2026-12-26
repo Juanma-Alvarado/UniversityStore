@@ -1,4 +1,5 @@
 import "server-only";
+import { orderReference } from "@/lib/orders";
 import { formatPrice } from "@/lib/products";
 import { SITE_NAME, STORE_WHATSAPP } from "@/lib/site";
 import { getSupabaseAdmin } from "@/lib/supabase/admin";
@@ -6,9 +7,11 @@ import { whatsappUrl } from "@/lib/whatsapp";
 
 export type CartLine = { productId: string; quantity: number };
 
-/** Un mensaje de WhatsApp por destinatario: cada emprendimiento, o la tienda para los productos propios. */
+/** Un pedido (y un mensaje de WhatsApp) por cada tienda del carrito. */
 export type WhatsAppGroup = {
   key: string;
+  /** El número que ven el comprador y la tienda: "Pedido #ABCD1234". */
+  reference: string;
   recipient: string;
   url: string;
   itemCount: number;
@@ -16,30 +19,17 @@ export type WhatsAppGroup = {
   currency: string;
 };
 
-export type WhatsAppOrder = { orderId: string; groups: WhatsAppGroup[] };
+export type WhatsAppOrder = { groups: WhatsAppGroup[] };
 
-type ProductRecipient = {
+type ProductVentureRow = {
   id: string;
   name: string;
-  ventures: { slug: string; name: string; whatsapp: string | null } | null;
+  ventures: { id: string; name: string; whatsapp: string | null };
 };
 
-type Recipient = { key: string; name: string; phone: string; isStore: boolean };
+type Recipient = { name: string; phone: string };
 
 export class OrderError extends Error {}
-
-function recipientFor(product: ProductRecipient): Recipient | null {
-  const venture = product.ventures;
-  if (venture?.whatsapp) {
-    return { key: venture.slug, name: venture.name, phone: venture.whatsapp, isStore: false };
-  }
-  // Productos propios, o un emprendimiento que todavía no cargó su número: los
-  // recibe la tienda y los coordina ella.
-  if (STORE_WHATSAPP) {
-    return { key: "tienda", name: SITE_NAME, phone: STORE_WHATSAPP, isStore: true };
-  }
-  return null;
-}
 
 export async function createWhatsAppOrder(
   lines: CartLine[],
@@ -50,59 +40,57 @@ export async function createWhatsAppOrder(
   // Antes de registrar nada: cada producto tiene que tener a quién pedírselo.
   const { data: products, error: productsError } = await admin
     .from("products")
-    .select("id, name, ventures(slug, name, whatsapp)")
+    .select("id, name, ventures(id, name, whatsapp)")
     .in("id", lines.map((l) => l.productId))
-    .returns<ProductRecipient[]>();
+    .returns<ProductVentureRow[]>();
   if (productsError) throw productsError;
 
   const recipients = new Map<string, Recipient>();
-  for (const product of products ?? []) {
-    const recipient = recipientFor(product);
-    if (!recipient) {
-      throw new OrderError(`"${product.name}" todavía no recibe pedidos por WhatsApp`);
-    }
-    recipients.set(product.id, recipient);
+  for (const { name, ventures: venture } of products ?? []) {
+    // Una tienda que todavía no cargó su número recibe por el de UniversityStore.
+    const phone = venture.whatsapp ?? STORE_WHATSAPP;
+    if (!phone) throw new OrderError(`"${name}" todavía no recibe pedidos por WhatsApp`);
+    recipients.set(venture.id, { name: venture.name, phone });
   }
 
-  // Precios, existencia y moneda los valida la base (create_pending_order).
-  const { data: order, error: orderError } = await admin
-    .rpc("create_whatsapp_order", {
-      p_user_id: user?.id ?? null,
-      p_customer_email: user?.email ?? null,
-      p_items: lines.map((l) => ({ product_id: l.productId, quantity: l.quantity })),
-    })
-    .single<{ order_id: string; amount_total: number; currency: string }>();
-  if (orderError || !order) {
+  // Un pedido por tienda, todos o ninguno. Precios, existencia, moneda y que la
+  // tienda esté aprobada los valida la base (create_pending_order).
+  const { data, error: orderError } = await admin.rpc("create_whatsapp_orders", {
+    p_user_id: user?.id ?? null,
+    p_customer_email: user?.email ?? null,
+    p_items: lines.map((l) => ({ product_id: l.productId, quantity: l.quantity })),
+  });
+  const orders = (data ?? []) as {
+    order_id: string;
+    venture_id: string;
+    amount_total: number;
+    currency: string;
+  }[];
+  if (orderError || orders.length === 0) {
     throw new OrderError(orderError?.message ?? "No se pudo registrar el pedido");
   }
 
   const { data: items, error: itemsError } = await admin
     .from("order_items")
-    .select("product_id, product_name, unit_price, quantity")
-    .eq("order_id", order.order_id)
-    .returns<{ product_id: string; product_name: string; unit_price: number; quantity: number }[]>();
+    .select("order_id, product_name, unit_price, quantity")
+    .in("order_id", orders.map((o) => o.order_id))
+    .returns<{ order_id: string; product_name: string; unit_price: number; quantity: number }[]>();
   if (itemsError) throw itemsError;
 
-  const reference = order.order_id.slice(0, 8).toUpperCase();
-  const byRecipient = new Map<string, { recipient: Recipient; lines: string[]; count: number; total: number }>();
+  const groups = orders.map((order) => {
+    const recipient = recipients.get(order.venture_id);
+    if (!recipient) throw new Error(`Pedido ${order.order_id} sin destinatario`);
+    const orderItems = (items ?? []).filter((item) => item.order_id === order.order_id);
+    const reference = orderReference(order.order_id);
+    const total = Number(order.amount_total);
 
-  for (const item of items ?? []) {
-    const recipient = recipients.get(item.product_id);
-    if (!recipient) continue;
-    const group = byRecipient.get(recipient.key) ?? { recipient, lines: [], count: 0, total: 0 };
-    const subtotal = Number(item.unit_price) * item.quantity;
-    group.lines.push(`• ${item.quantity} × ${item.product_name} — ${formatPrice(subtotal, order.currency)}`);
-    group.count += item.quantity;
-    group.total += subtotal;
-    byRecipient.set(recipient.key, group);
-  }
-
-  const groups = [...byRecipient.values()].map(({ recipient, lines: orderLines, count, total }) => {
-    const greeting = recipient.isStore ? "¡Hola!" : `¡Hola, ${recipient.name}!`;
     const message = [
-      `${greeting} Quiero hacer este pedido en ${SITE_NAME}:`,
+      `¡Hola, ${recipient.name}! Quiero hacer este pedido en ${SITE_NAME}:`,
       "",
-      ...orderLines,
+      ...orderItems.map(
+        (item) =>
+          `• ${item.quantity} × ${item.product_name} — ${formatPrice(Number(item.unit_price) * item.quantity, order.currency)}`,
+      ),
       "",
       `Total: ${formatPrice(total, order.currency)}`,
       `Pedido #${reference}`,
@@ -111,14 +99,15 @@ export async function createWhatsAppOrder(
     ].join("\n");
 
     return {
-      key: recipient.key,
+      key: order.order_id,
+      reference,
       recipient: recipient.name,
       url: whatsappUrl(recipient.phone, message),
-      itemCount: count,
+      itemCount: orderItems.reduce((sum, item) => sum + item.quantity, 0),
       total,
       currency: order.currency,
     };
   });
 
-  return { orderId: order.order_id, groups };
+  return { groups };
 }

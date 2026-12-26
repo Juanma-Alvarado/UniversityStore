@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { setOrderStatus } from "@/app/admin/actions";
+import { setOrderStatus } from "@/lib/actions/order-status";
 import type { OrderStatus } from "@/lib/orders";
 
 type Target = "confirmed" | "delivered" | "cancelled";

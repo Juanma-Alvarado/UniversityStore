@@ -5,7 +5,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 export const VISIBLE_STATUSES = ["requested", "confirmed", "paid", "delivered", "cancelled", "refunded"] as const;
 export type OrderStatus = (typeof VISIBLE_STATUSES)[number];
 
-/** Pedidos que el admin todavía tiene que atender. */
+/** Pedidos que todavía hay que atender. */
 export const OPEN_STATUSES: OrderStatus[] = ["requested", "confirmed", "paid"];
 
 export type OrderItem = {
@@ -80,20 +80,26 @@ function toOrder(row: OrderRow): Order {
   };
 }
 
-// RLS limita a los pedidos del usuario logueado (o a todos, si es admin).
-async function fetchOrders(userId?: string): Promise<Order[]> {
+// RLS limita a los pedidos que el usuario hizo y a los de su tienda (o a todos, si
+// es admin). El filtro separa esos papeles: una misma cuenta puede comprar y vender.
+async function fetchOrders(filter?: { column: "user_id" | "venture_id"; value: string }): Promise<Order[]> {
   const supabase = await createSupabaseServerClient();
   let query = supabase.from("orders").select(ORDER_SELECT).in("status", VISIBLE_STATUSES);
-  if (userId) query = query.eq("user_id", userId);
+  if (filter) query = query.eq(filter.column, filter.value);
 
   const { data, error } = await query.order("created_at", { ascending: false }).returns<OrderRow[]>();
   if (error) throw error;
   return (data ?? []).map(toOrder);
 }
 
-/** Los pedidos del usuario logueado. Se filtra por user_id porque un admin puede leerlos todos. */
+/** Los pedidos que hizo el usuario logueado. */
 export async function getMyOrders(userId: string): Promise<Order[]> {
-  return fetchOrders(userId);
+  return fetchOrders({ column: "user_id", value: userId });
+}
+
+/** Los pedidos que recibió una tienda, para /tienda/pedidos. */
+export async function getStoreOrders(ventureId: string): Promise<Order[]> {
+  return fetchOrders({ column: "venture_id", value: ventureId });
 }
 
 /** Todos los pedidos, para el panel /admin (la base solo se los da a un admin). */
@@ -101,13 +107,16 @@ export async function getAllOrders(): Promise<Order[]> {
   return fetchOrders();
 }
 
-/** Cuántos pedidos esperan al admin (para el aviso del panel). */
-export async function countOpenOrders(): Promise<number> {
+/** Cuántos pedidos esperan respuesta: los de una tienda, o todos (admin). */
+export async function countOpenOrders(ventureId?: string): Promise<number> {
   const supabase = await createSupabaseServerClient();
-  const { count, error } = await supabase
+  let query = supabase
     .from("orders")
     .select("id", { count: "exact", head: true })
     .in("status", OPEN_STATUSES);
+  if (ventureId) query = query.eq("venture_id", ventureId);
+
+  const { count, error } = await query;
   if (error) throw error;
   return count ?? 0;
 }
