@@ -1,52 +1,55 @@
 import Image, { type StaticImageData } from "next/image";
-import accesorios from "@/assets/icons/accesorios.webp";
-import ajustes from "@/assets/icons/ajustes.webp";
-import bebidas from "@/assets/icons/bebidas.webp";
-import belleza from "@/assets/icons/belleza.webp";
-import calzado from "@/assets/icons/calzado.webp";
-import comida from "@/assets/icons/comida.webp";
-import corazonVerde from "@/assets/icons/corazon-verde.webp";
-import correo from "@/assets/icons/correo.webp";
-import decoracion from "@/assets/icons/decoracion.webp";
-import detalles from "@/assets/icons/detalles.webp";
-import favoritos from "@/assets/icons/favoritos.webp";
-import flores from "@/assets/icons/flores.webp";
-import luna from "@/assets/icons/luna.webp";
-import papeleria from "@/assets/icons/papeleria.webp";
-import pedidos from "@/assets/icons/pedidos.webp";
-import persona from "@/assets/icons/persona.webp";
-import postres from "@/assets/icons/postres.webp";
-import ropa from "@/assets/icons/ropa.webp";
-import sol from "@/assets/icons/sol.webp";
-import tecnologia from "@/assets/icons/tecnologia.webp";
-import tienda from "@/assets/icons/tienda.webp";
-import todo from "@/assets/icons/todo.webp";
-import vender from "@/assets/icons/vender.webp";
+import accesorios from "@/assets/icons/categorias/accesorios.webp";
+import bebidas from "@/assets/icons/categorias/bebidas.webp";
+import belleza from "@/assets/icons/categorias/belleza.webp";
+import calzado from "@/assets/icons/categorias/calzado.webp";
+import comida from "@/assets/icons/categorias/comida.webp";
+import decoracion from "@/assets/icons/categorias/decoracion.webp";
+import detalles from "@/assets/icons/categorias/detalles.webp";
+import flores from "@/assets/icons/categorias/flores.webp";
+import papeleria from "@/assets/icons/categorias/papeleria.webp";
+import postres from "@/assets/icons/categorias/postres.webp";
+import ropa from "@/assets/icons/categorias/ropa.webp";
+import tecnologia from "@/assets/icons/categorias/tecnologia.webp";
+import corazonVerde from "@/assets/icons/interfaz/corazon-verde.webp";
+import correo from "@/assets/icons/interfaz/correo.webp";
+import luna from "@/assets/icons/interfaz/luna.webp";
+import sol from "@/assets/icons/interfaz/sol.webp";
+import ajustes from "@/assets/icons/menu/ajustes.webp";
+import favoritos from "@/assets/icons/menu/favoritos.webp";
+import pedidos from "@/assets/icons/menu/pedidos.webp";
+import persona from "@/assets/icons/menu/persona.webp";
+import tienda from "@/assets/icons/menu/tienda.webp";
+import todo from "@/assets/icons/menu/todo.webp";
+import vender from "@/assets/icons/menu/vender.webp";
 import type { Category } from "@/lib/categories";
 
 // Íconos 3D Fluency de Icons8: exigen el enlace del pie de página (src/assets/icons/CREDITOS.md).
 // Son imágenes y no emojis para que se vean igual en cualquier celular.
 const ICONS = {
+  // Categorías
   accesorios,
-  ajustes,
   bebidas,
   belleza,
   calzado,
   comida,
-  corazonVerde,
-  correo,
   decoracion,
   detalles,
-  favoritos,
   flores,
-  luna,
   papeleria,
-  pedidos,
-  persona,
   postres,
   ropa,
-  sol,
   tecnologia,
+  // Interfaz
+  corazonVerde,
+  correo,
+  luna,
+  sol,
+  // Menú y accesos
+  ajustes,
+  favoritos,
+  pedidos,
+  persona,
   tienda,
   todo,
   vender,
