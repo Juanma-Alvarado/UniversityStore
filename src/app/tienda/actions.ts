@@ -3,6 +3,7 @@
 import { refresh, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { CATALOG_TAG } from "@/lib/catalog";
+import { categoryGroup } from "@/lib/categories";
 import type { FormState } from "@/lib/form-state";
 import { catalogImage } from "@/lib/images";
 import { slugify } from "@/lib/slug";
@@ -74,7 +75,7 @@ export async function saveProduct(_prev: FormState, formData: FormData): Promise
   const row = {
     name,
     description: text(formData, "description", 2000),
-    category: text(formData, "category", 40) || "Otros",
+    category: categoryGroup(text(formData, "category", 40)),
     price,
     made_to_order: madeToOrder,
     stock,

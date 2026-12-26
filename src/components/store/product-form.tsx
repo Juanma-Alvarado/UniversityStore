@@ -5,16 +5,15 @@ import { saveProduct } from "@/app/tienda/actions";
 import { Field, SubmitRow } from "@/components/store/form-bits";
 import { ImageUpload } from "@/components/store/image-upload";
 import { useFormState } from "@/components/store/use-form-state";
+import { CATEGORIES } from "@/lib/categories";
 import type { Product } from "@/lib/products";
 
 export function ProductForm({
   storeId,
   product,
-  categories,
 }: {
   storeId: string;
   product: Product | null;
-  categories: string[];
 }) {
   const { state, pending, onSubmit } = useFormState(saveProduct);
   const [madeToOrder, setMadeToOrder] = useState(product?.made_to_order ?? true);
@@ -39,19 +38,17 @@ export function ProductForm({
             className="field"
           />
         </Field>
-        <Field label="Categoría" hint="Elige una existente o escribe una nueva">
-          <input
-            name="category"
-            list="categories"
-            maxLength={40}
-            defaultValue={product?.category ?? ""}
-            className="field"
-          />
-          <datalist id="categories">
-            {categories.map((c) => (
-              <option key={c} value={c} />
+        <Field label="Categoría">
+          <select name="category" required defaultValue={product?.category ?? ""} className="field">
+            <option value="" disabled>
+              Elige una
+            </option>
+            {CATEGORIES.map((c) => (
+              <option key={c} value={c}>
+                {c}
+              </option>
             ))}
-          </datalist>
+          </select>
         </Field>
       </div>
 

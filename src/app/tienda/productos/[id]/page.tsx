@@ -5,7 +5,6 @@ import { deleteProduct } from "@/app/tienda/actions";
 import { DeleteButton } from "@/components/store/delete-button";
 import { BackLink, PanelSkeleton } from "@/components/store/panel-bits";
 import { ProductForm } from "@/components/store/product-form";
-import { getProducts } from "@/lib/catalog";
 import { getStoreProducts, requireStore } from "@/lib/store";
 
 type Props = { params: Promise<{ id: string }> };
@@ -26,14 +25,11 @@ export default function StoreProductPage({ params }: Props) {
 async function Editor({ params }: Props) {
   const { id } = await params;
   const { store } = await requireStore(`/tienda/productos/${id}`);
-  const [own, all] = await Promise.all([getStoreProducts(store.id), getProducts()]);
+  const own = await getStoreProducts(store.id);
 
   const isNew = id === "nuevo";
   const product = isNew ? null : (own.find((p) => p.id === id) ?? null);
   if (!isNew && !product) notFound();
-
-  // Sugiere las categorías que ya usa la tienda entera, para que no se repitan con otro nombre.
-  const categories = Array.from(new Set([...all, ...own].map((p) => p.category))).sort();
 
   return (
     <div className="flex flex-col gap-6">
@@ -45,7 +41,7 @@ async function Editor({ params }: Props) {
           Ver en la tienda →
         </Link>
       )}
-      <ProductForm storeId={store.id} product={product} categories={categories} />
+      <ProductForm storeId={store.id} product={product} />
       {product && (
         <DeleteButton
           label="Eliminar producto"

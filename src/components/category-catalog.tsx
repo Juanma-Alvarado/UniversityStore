@@ -12,6 +12,7 @@ import {
 } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { categoryGroup } from "@/lib/categories";
 import { PRODUCT_GRID } from "@/lib/ui";
 
 /** `search`: nombre, categoría, descripción y emprendimiento juntos, para el buscador. */
@@ -44,7 +45,8 @@ function matches(item: CatalogItem, words: string[]) {
 // lo que dispara los <ViewTransition> de cada card.
 export function CategoryCatalog({ categories, items }: Props) {
   const params = useSearchParams();
-  const category = params.get("category");
+  const categoryParam = params.get("category");
+  const category = categoryParam && categoryGroup(categoryParam);
   const q = params.get("q")?.trim() || null;
   const words = q ? normalize(q).split(/\s+/).filter(Boolean) : [];
   const visible = items.filter(

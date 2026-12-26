@@ -1,6 +1,6 @@
 import "server-only";
 import { redirect } from "next/navigation";
-import { PRODUCT_SELECT, withSafeImages, type Product } from "@/lib/products";
+import { PRODUCT_SELECT, normalizeProduct, type Product } from "@/lib/products";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { withSafeImage, type Venture } from "@/lib/ventures";
 
@@ -51,5 +51,5 @@ export async function getStoreProducts(ventureId: string): Promise<Product[]> {
     .eq("venture_id", ventureId)
     .order("created_at", { ascending: true });
   if (error) throw error;
-  return (data ?? []).map(withSafeImages);
+  return (data ?? []).map(normalizeProduct);
 }

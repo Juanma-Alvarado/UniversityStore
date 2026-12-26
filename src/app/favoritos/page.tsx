@@ -3,7 +3,7 @@ import { requireProfile } from "@/lib/auth";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { FavoritesGrid } from "@/components/favorites-grid";
 import { ProductGridSkeleton } from "@/components/product-grid-skeleton";
-import { PRODUCT_SELECT, withSafeImages, type Product } from "@/lib/products";
+import { PRODUCT_SELECT, normalizeProduct, type Product } from "@/lib/products";
 
 export const metadata = {
   title: "Favoritos",
@@ -37,7 +37,7 @@ async function FavoriteProducts() {
   const products = (data ?? [])
     .map((row) => row.products as unknown as Product | null)
     .filter((p): p is Product => p !== null)
-    .map(withSafeImages);
+    .map(normalizeProduct);
 
   return <FavoritesGrid products={products} />;
 }

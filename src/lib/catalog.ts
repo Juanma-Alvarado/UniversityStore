@@ -1,6 +1,6 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
-import { PRODUCT_SELECT, withSafeImages, type Product } from "@/lib/products";
+import { PRODUCT_SELECT, normalizeProduct, type Product } from "@/lib/products";
 import { supabase } from "@/lib/supabase";
 import { withSafeImage, type Venture } from "@/lib/ventures";
 
@@ -22,7 +22,7 @@ export async function getProducts(): Promise<Product[]> {
     .order("created_at", { ascending: true });
 
   if (error) throw error;
-  return (data ?? []).map(withSafeImages);
+  return (data ?? []).map(normalizeProduct);
 }
 
 export async function getProductBySlug(slug: string): Promise<Product | null> {
@@ -37,7 +37,7 @@ export async function getProductBySlug(slug: string): Promise<Product | null> {
     .maybeSingle();
 
   if (error) throw error;
-  return data && withSafeImages(data);
+  return data && normalizeProduct(data);
 }
 
 export async function getVentures(): Promise<Venture[]> {
@@ -96,5 +96,5 @@ export async function getVentureProducts(ventureId: string): Promise<Product[]> 
     .order("created_at", { ascending: true });
 
   if (error) throw error;
-  return (data ?? []).map(withSafeImages);
+  return (data ?? []).map(normalizeProduct);
 }
