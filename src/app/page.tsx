@@ -51,12 +51,12 @@ async function CategoryTiles() {
         <Link
           key={tile.key}
           href={tile.href}
-          className="animate-rise group flex aspect-[9/10] flex-col items-center justify-center gap-2 rounded-[24px] bg-subtle p-3 text-center transition-colors hover:bg-primary-tint sm:gap-3"
+          className="animate-rise group flex aspect-[5/6] sm:aspect-[9/10] flex-col items-center justify-center gap-2 rounded-[24px] bg-subtle p-3 text-center transition-colors hover:bg-primary-tint sm:gap-3"
           style={{ animationDelay: `${i * 50}ms` }}
         >
           <Icon3D
             name={tile.icon}
-            className="h-14 w-14 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110 motion-reduce:transition-none sm:h-[72px] sm:w-[72px]"
+            className="h-12 w-12 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110 motion-reduce:transition-none sm:h-[72px] sm:w-[72px]"
           />
           <span className="text-sm leading-tight text-foreground-soft transition-colors group-hover:text-primary sm:text-base">
             {tile.label}
@@ -71,7 +71,7 @@ function CategoryTilesSkeleton() {
   return (
     <div className={TILE_GRID}>
       {Array.from({ length: 5 }).map((_, i) => (
-        <div key={i} className="aspect-[9/10] animate-pulse rounded-[24px] bg-subtle" />
+        <div key={i} className="aspect-[5/6] sm:aspect-[9/10] animate-pulse rounded-[24px] bg-subtle" />
       ))}
     </div>
   );
