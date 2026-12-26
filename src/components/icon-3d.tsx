@@ -2,7 +2,6 @@ import Image, { type StaticImageData } from "next/image";
 import accesorios from "@/assets/icons/categorias/accesorios.webp";
 import bebidas from "@/assets/icons/categorias/bebidas.webp";
 import belleza from "@/assets/icons/categorias/belleza.webp";
-import calzado from "@/assets/icons/categorias/calzado.webp";
 import comida from "@/assets/icons/categorias/comida.webp";
 import decoracion from "@/assets/icons/categorias/decoracion.webp";
 import detalles from "@/assets/icons/categorias/detalles.webp";
@@ -24,14 +23,13 @@ import todo from "@/assets/icons/menu/todo.webp";
 import vender from "@/assets/icons/menu/vender.webp";
 import type { Category } from "@/lib/categories";
 
-// Íconos 3D Fluency de Icons8: exigen el enlace del pie de página (src/assets/icons/CREDITOS.md).
+// Íconos 3D de Icons8 y de Fluent Emoji: src/assets/icons/CREDITOS.md.
 // Son imágenes y no emojis para que se vean igual en cualquier celular.
 const ICONS = {
   // Categorías
   accesorios,
   bebidas,
   belleza,
-  calzado,
   comida,
   decoracion,
   detalles,
@@ -59,13 +57,12 @@ export type IconName = keyof typeof ICONS;
 
 /** Decorativo: el texto de al lado ya dice qué es. El tamaño va en className (h-… w-…). */
 export function Icon3D({ name, className = "h-10 w-10" }: { name: IconName; className?: string }) {
-  // Ya vienen livianos (96 px, WebP): sin pasar por el optimizador cargan de una.
+  // Ya vienen livianos (96 a 144 px, WebP): sin pasar por el optimizador cargan de una.
   return <Image src={ICONS[name]} alt="" aria-hidden unoptimized loading="eager" className={className} />;
 }
 
 export const CATEGORY_ICONS: Record<Category, IconName> = {
   Ropa: "ropa",
-  Calzado: "calzado",
   Comida: "comida",
   Bebidas: "bebidas",
   Postres: "postres",

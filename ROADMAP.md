@@ -31,9 +31,9 @@ Dirección actual, inspirada en apps como Rappi: color dominante vibrante (no un
 - Organización tipo app de domicilios (dic-2026): header con Ingresar · logo · buscador · carrito; la home arranca con una fila de categorías en tarjetas grandes (ícono + nombre, más "Todo", "Tiendas" y "Vende aquí") y sigue con la vitrina "Lo más pedido". Se quitaron el hero y la sección "Detrás de cada producto" de la home, y las luces de fondo (manchas de color en movimiento) — el fondo queda blanco liso
 - Modo claro por defecto (aunque el sistema esté en oscuro); el oscuro se elige con el botón y queda en localStorage
 - Card de producto: foto cuadrada con esquinas redondeadas, "+" verde en la esquina superior derecha (agregado rápido), corazón de favoritos, precio grande, etiqueta amarilla "Por pedido" (gris si "Agotado"), nombre y foto redonda + nombre del emprendimiento (o de la tienda en los productos propios). Grilla angosta alineada a la izquierda (`PRODUCT_GRID` en `src/lib/ui.ts`)
-- Categorías en `src/lib/categories.ts`: lista fija de la que eligen las tiendas. Se muestran por separado mientras haya hasta 6 en uso; con más, se agrupan solas ("Ropa y calzado")
+- Categorías en `src/lib/categories.ts`: lista fija de la que eligen las tiendas. Se muestran por separado mientras haya hasta 6 en uso; con más, se agrupan solas ("Comida y bebidas"). El calzado va en "Ropa"
 - Buscador: `/productos?q=…` filtra en el cliente por nombre, categoría, descripción y emprendimiento (sin tildes, "camisetas" encuentra "camiseta"); se combina con el filtro de categoría
-- Íconos 3D a color (3D Fluency de Icons8, gratis con el enlace del pie de página) en `src/assets/icons`, con `Icon3D`. No usar emojis: cambian según el celular
+- Íconos 3D a color (Icons8 y Fluent Emoji; ver `CREDITOS.md` por la licencia) en `src/assets/icons`, con `Icon3D`. No usar emojis: cambian según el celular
 - Motion: entrada `animate-rise` (escalonada en tarjetas y cards), zoom suave de la foto al pasar el mouse; todo se apaga con "reducir movimiento". Scroll suave con Lenis en todo el sitio
 
 ## Fases

@@ -1,8 +1,12 @@
-Íconos de la colección 3D Fluency de Icons8 (https://icons8.com), en 96 px.
+Dos fuentes:
 
-La licencia gratuita exige un enlace visible a icons8.com donde se usen (está en
-`src/components/site-footer.tsx`) y no pasar de 100 px. No quitar ese enlace sin
-tener un plan pago: https://icons8.com/license
+- Fluent Emoji de Microsoft (licencia MIT, en `LICENSE-fluent-emoji`): ropa, postres,
+  tecnologia, vender, sol, luna y correo.
+- 3D Fluency de Icons8 (https://icons8.com), en 96 px: todos los demás.
+
+La licencia gratuita de Icons8 exige un enlace visible a icons8.com y no pasar de 100 px.
+Pendiente: la página ya no muestra ese enlace; hace falta ponerlo en otro lugar, tener un
+plan pago o cambiar esos íconos: https://icons8.com/license
 
 Carpetas:
 
