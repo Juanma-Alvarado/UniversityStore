@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { Icon3D } from "@/components/icon-3d";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import { safeNextPath } from "@/lib/safe-next";
 
@@ -111,7 +112,7 @@ export function AuthForm({ variant = "customer" }: { variant?: Variant }) {
   if (sentTo) {
     return (
       <div className="panel flex flex-col items-start gap-3 rounded-[28px] p-7">
-        <span className="text-4xl">📬</span>
+        <Icon3D name="correo" className="h-14 w-14" />
         <h1 className="font-display text-3xl font-extrabold tracking-tight">Revisa tu correo</h1>
         <p className="text-foreground-soft">
           Te enviamos un enlace a <strong className="text-foreground">{sentTo}</strong> para

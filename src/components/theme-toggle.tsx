@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Icon3D } from "@/components/icon-3d";
 
 type Theme = "light" | "dark";
 
@@ -31,7 +32,7 @@ export function ThemeToggle() {
       aria-label="Cambiar entre modo claro y oscuro"
       className="flex h-11 w-11 items-center justify-center rounded-full bg-subtle text-lg transition-colors hover:bg-primary-tint"
     >
-      {theme === "dark" ? "☀️" : "🌙"}
+      <Icon3D name={theme === "dark" ? "sol" : "luna"} className="h-6 w-6" />
     </button>
   );
 }

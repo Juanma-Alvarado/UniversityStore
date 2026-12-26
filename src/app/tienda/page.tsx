@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
+import { MenuCard } from "@/components/menu-card";
 import { OrdersLink, PanelSkeleton, Thumb } from "@/components/store/panel-bits";
 import { RegisterForm } from "@/components/store/register-form";
 import { SignOutButton } from "@/components/sign-out-button";
@@ -62,19 +63,14 @@ async function Dashboard({ store }: { store: Venture }) {
 
       <div className="grid gap-4 sm:grid-cols-2">
         <OrdersLink href="/tienda/pedidos" open={openOrders} />
-        <Link
+        <MenuCard
           href="/tienda/perfil"
-          className="panel flex items-center gap-4 rounded-[24px] p-5 transition-colors hover:border-primary"
-        >
-          <Thumb src={store.image_url} name={store.name} />
-          <div className="min-w-0 flex-1">
-            <p className="font-display text-xl font-extrabold">Perfil</p>
-            <p className="text-sm text-foreground-soft">
-              {missingProfile ? "Te falta completar foto, historia o WhatsApp." : "Nombre, foto, historia y WhatsApp."}
-            </p>
-          </div>
-          <span aria-hidden className="text-foreground-soft">→</span>
-        </Link>
+          icon="perfil"
+          title="Perfil"
+          description={
+            missingProfile ? "Te falta completar foto, historia o WhatsApp." : "Nombre, foto, historia y WhatsApp."
+          }
+        />
       </div>
 
       <section>

@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import Link from "next/link";
+import { AccountTypeSwitch } from "@/components/account-type-switch";
 import { AuthForm } from "@/components/auth-form";
 
 export const metadata = {
@@ -11,15 +11,10 @@ export const metadata = {
 export default function IngresarPage() {
   return (
     <main className="mx-auto w-full max-w-md flex-1 px-6 py-10">
+      <AccountTypeSwitch active="customer" />
       <Suspense fallback={<div className="h-96 animate-pulse rounded-[28px] bg-surface" />}>
         <AuthForm />
       </Suspense>
-      <p className="mt-6 text-center text-sm text-foreground-soft">
-        ¿Tienes un emprendimiento?{" "}
-        <Link href="/tienda/ingresar" className="font-bold text-secondary hover:underline">
-          Entra a tu tienda
-        </Link>
-      </p>
     </main>
   );
 }

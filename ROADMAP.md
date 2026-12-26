@@ -28,10 +28,11 @@ Dirección actual, inspirada en apps como Rappi: color dominante vibrante (no un
 
 - **Verde** `#17B35B` (dark: `#1FCB6E`) · **Amarillo** `#FFC527` (dark: `#DCB75E`) · fondo **blanco** `#FFFFFF` con tinta `#181511` en modo claro, `#121212`/`#F5F3EF` en oscuro · gris claro `--subtle` (`#F4F4F2`) para tarjetas de categoría, buscador y botones del header
 - Tipografía: **Archivo** (titulares extra gruesos y apretados) + **Instrument Sans** (cuerpo). Reemplazó a Baloo 2 + Plus Jakarta Sans en el rediseño de nov-2026 — sin monoespaciada en ningún lado
-- Organización tipo app de domicilios (dic-2026): header con Ingresar · logo · buscador · carrito; la home arranca con una fila de categorías en tarjetas grandes (ícono + nombre, más "Todo" y "Emprendimientos") y sigue con la vitrina "Lo más pedido". Se quitaron el hero y la sección "Detrás de cada producto" de la home, y las luces de fondo (manchas de color en movimiento) — el fondo queda blanco liso
+- Organización tipo app de domicilios (dic-2026): header con Ingresar · logo · buscador · carrito; la home arranca con una fila de categorías en tarjetas grandes (ícono + nombre, más "Todo", "Tiendas" y "Vende aquí") y sigue con la vitrina "Lo más pedido". Se quitaron el hero y la sección "Detrás de cada producto" de la home, y las luces de fondo (manchas de color en movimiento) — el fondo queda blanco liso
 - Modo claro por defecto (aunque el sistema esté en oscuro); el oscuro se elige con el botón y queda en localStorage
 - Card de producto: foto cuadrada con esquinas redondeadas, "+" verde en la esquina superior derecha (agregado rápido), corazón de favoritos, precio grande, etiqueta amarilla "Por pedido" (gris si "Agotado"), nombre y foto redonda + nombre del emprendimiento (o de la tienda en los productos propios). Grilla angosta alineada a la izquierda (`PRODUCT_GRID` en `src/lib/ui.ts`)
 - Buscador: `/productos?q=…` filtra en el cliente por nombre, categoría, descripción y emprendimiento (sin tildes, "camisetas" encuentra "camiseta"); se combina con el filtro de categoría
+- Íconos 3D a color (Fluent Emoji de Microsoft, licencia MIT) en `src/assets/icons`, con `Icon3D`; los menús de cuenta, tienda y administración usan `MenuCard` (ícono en recuadro, título, detalle y flecha). No usar emojis: cambian según el celular
 - Motion: entrada `animate-rise` (escalonada en tarjetas y cards), zoom suave de la foto al pasar el mouse; todo se apaga con "reducir movimiento". Scroll suave con Lenis en todo el sitio
 
 ## Fases
@@ -72,7 +73,7 @@ Diseño: vitrina personalizable por vendedor dentro de los límites de marca, fe
 ## Tiendas (/tienda)
 Cada emprendimiento maneja lo suyo desde su cuenta; el admin ya no carga emprendimientos ni productos (dic-2026).
 
-- Ingreso propio en `/tienda/ingresar` (mismas cuentas de Supabase Auth, otra puerta). Quien entra sin tienda ve el formulario para registrarla: nombre, qué vende y WhatsApp. Accesos: "Vende en UniversityStore" en el footer, debajo del login de clientes y "Mi tienda" en `/cuenta`
+- Ingreso propio en `/tienda/ingresar` (mismas cuentas de Supabase Auth, otra puerta). Quien entra sin tienda ve el formulario para registrarla: nombre, qué vende y WhatsApp. Los dos ingresos llevan arriba el selector "Soy cliente / Soy tienda" (`AccountTypeSwitch`). Otros accesos: "Vende aquí" en la home, el footer y `/cuenta`
 - La tienda nueva nace `pending`: puede completar su perfil y cargar productos, pero no es pública ni recibe pedidos hasta que el admin la aprueba (`ventures.status`: `pending`, `approved`, `suspended`)
 - Panel: productos (`/tienda/productos/[id]`), perfil (`/tienda/perfil`) y pedidos (`/tienda/pedidos`)
 - Los productos propios (camisetas BHK y zuecos) son de la tienda `universitystore`, vinculada a la cuenta admin. Todo producto tiene tienda (`products.venture_id not null`) y una tienda con productos no se puede borrar

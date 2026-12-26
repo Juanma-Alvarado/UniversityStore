@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
+import { categoryIcon, Icon3D } from "@/components/icon-3d";
 import { ProductCard } from "@/components/product-card";
 import { ProductGridSkeleton } from "@/components/product-grid-skeleton";
 import { getProducts } from "@/lib/catalog";
@@ -25,27 +26,6 @@ export default function Home() {
   );
 }
 
-// Ícono de cada categoría. Una categoría nueva sin ícono usa la bolsa.
-const CATEGORY_ICONS: Record<string, string> = {
-  comida: "🥪",
-  bebidas: "🥤",
-  postres: "🧁",
-  ropa: "👕",
-  calzado: "👟",
-  accesorios: "👜",
-  flores: "💐",
-  detalles: "🎁",
-  decoracion: "🪴",
-  belleza: "💄",
-  papeleria: "✏️",
-  tecnologia: "🎧",
-};
-
-function iconFor(category: string): string {
-  const key = category.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-  return CATEGORY_ICONS[key] ?? "🛍️";
-}
-
 const TILE_GRID = "grid grid-cols-3 gap-3 sm:grid-cols-5 lg:grid-cols-6";
 
 async function CategoryTiles() {
@@ -56,11 +36,12 @@ async function CategoryTiles() {
     ...categories.map((c) => ({
       key: c,
       label: c,
-      icon: iconFor(c),
+      icon: categoryIcon(c),
       href: `/productos?category=${encodeURIComponent(c)}`,
     })),
-    { key: "todo", label: "Todo", icon: "🛍️", href: "/productos" },
-    { key: "emprendimientos", label: "Emprendimientos", icon: "🏪", href: "/emprendimientos" },
+    { key: "todo", label: "Todo", icon: "todo" as const, href: "/productos" },
+    { key: "emprendimientos", label: "Tiendas", icon: "tienda" as const, href: "/emprendimientos" },
+    { key: "vender", label: "Vende aquí", icon: "vender" as const, href: "/tienda" },
   ];
 
   return (
@@ -72,12 +53,10 @@ async function CategoryTiles() {
           className="animate-rise group flex aspect-[9/10] flex-col items-center justify-center gap-2 rounded-[24px] bg-subtle p-3 text-center transition-colors hover:bg-primary-tint sm:gap-3"
           style={{ animationDelay: `${i * 50}ms` }}
         >
-          <span
-            aria-hidden
-            className="text-5xl transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110 motion-reduce:transition-none sm:text-6xl"
-          >
-            {tile.icon}
-          </span>
+          <Icon3D
+            name={tile.icon}
+            className="h-14 w-14 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110 motion-reduce:transition-none sm:h-[72px] sm:w-[72px]"
+          />
           <span className="text-sm leading-tight text-foreground-soft transition-colors group-hover:text-primary sm:text-base">
             {tile.label}
           </span>
@@ -90,7 +69,7 @@ async function CategoryTiles() {
 function CategoryTilesSkeleton() {
   return (
     <div className={TILE_GRID}>
-      {Array.from({ length: 5 }).map((_, i) => (
+      {Array.from({ length: 6 }).map((_, i) => (
         <div key={i} className="aspect-[9/10] animate-pulse rounded-[24px] bg-subtle" />
       ))}
     </div>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Icon3D } from "@/components/icon-3d";
 import { SITE_NAME } from "@/lib/site";
 
 export function SiteFooter() {
@@ -6,7 +7,7 @@ export function SiteFooter() {
     <footer className="mt-20 border-t border-line py-8 text-sm text-foreground-soft">
       <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-3 px-5 sm:flex-row sm:justify-between">
         <p>
-          Hecho con 💚 por estudiantes ·{" "}
+          Hecho con <Icon3D name="corazonVerde" className="inline h-4 w-4 align-[-3px]" /> por estudiantes ·{" "}
           <span className="font-display font-extrabold text-primary">{SITE_NAME}</span>
         </p>
         <nav aria-label="Secciones" className="flex flex-wrap justify-center gap-x-5 gap-y-2 font-bold">
