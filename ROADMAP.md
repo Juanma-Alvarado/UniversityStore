@@ -33,7 +33,7 @@ Dirección actual, inspirada en apps como Rappi: color dominante vibrante (no un
 - Card de producto: foto cuadrada con esquinas redondeadas, "+" verde en la esquina superior derecha (agregado rápido), corazón de favoritos, precio grande, etiqueta amarilla "Por pedido" (gris si "Agotado"), nombre y foto redonda + nombre del emprendimiento (o de la tienda en los productos propios). Grilla angosta alineada a la izquierda (`PRODUCT_GRID` en `src/lib/ui.ts`)
 - Categorías en `src/lib/categories.ts`: lista fija de la que eligen las tiendas. Se muestran por separado mientras haya hasta 6 en uso; con más, se agrupan solas ("Ropa y calzado")
 - Buscador: `/productos?q=…` filtra en el cliente por nombre, categoría, descripción y emprendimiento (sin tildes, "camisetas" encuentra "camiseta"); se combina con el filtro de categoría
-- Íconos 3D a color (Fluent Emoji de Microsoft, licencia MIT) en `src/assets/icons`, con `Icon3D`. No usar emojis: cambian según el celular
+- Íconos 3D a color (3D Fluency de Icons8, gratis con el enlace del pie de página) en `src/assets/icons`, con `Icon3D`. No usar emojis: cambian según el celular
 - Motion: entrada `animate-rise` (escalonada en tarjetas y cards), zoom suave de la foto al pasar el mouse; todo se apaga con "reducir movimiento". Scroll suave con Lenis en todo el sitio
 
 ## Fases

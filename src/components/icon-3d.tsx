@@ -14,6 +14,7 @@ import flores from "@/assets/icons/flores.webp";
 import luna from "@/assets/icons/luna.webp";
 import papeleria from "@/assets/icons/papeleria.webp";
 import pedidos from "@/assets/icons/pedidos.webp";
+import persona from "@/assets/icons/persona.webp";
 import postres from "@/assets/icons/postres.webp";
 import ropa from "@/assets/icons/ropa.webp";
 import sol from "@/assets/icons/sol.webp";
@@ -23,7 +24,7 @@ import todo from "@/assets/icons/todo.webp";
 import vender from "@/assets/icons/vender.webp";
 import type { Category } from "@/lib/categories";
 
-// Íconos 3D de Fluent Emoji (Microsoft, licencia MIT: src/assets/icons/LICENSE).
+// Íconos 3D Fluency de Icons8: exigen el enlace del pie de página (src/assets/icons/CREDITOS.md).
 // Son imágenes y no emojis para que se vean igual en cualquier celular.
 const ICONS = {
   accesorios,
@@ -41,6 +42,7 @@ const ICONS = {
   luna,
   papeleria,
   pedidos,
+  persona,
   postres,
   ropa,
   sol,
@@ -54,7 +56,7 @@ export type IconName = keyof typeof ICONS;
 
 /** Decorativo: el texto de al lado ya dice qué es. El tamaño va en className (h-… w-…). */
 export function Icon3D({ name, className = "h-10 w-10" }: { name: IconName; className?: string }) {
-  // Ya vienen livianos (144 px, WebP): sin pasar por el optimizador cargan de una.
+  // Ya vienen livianos (96 px, WebP): sin pasar por el optimizador cargan de una.
   return <Image src={ICONS[name]} alt="" aria-hidden unoptimized loading="eager" className={className} />;
 }
 

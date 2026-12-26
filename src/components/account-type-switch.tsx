@@ -4,7 +4,7 @@ import { Icon3D, type IconName } from "@/components/icon-3d";
 type AccountType = "customer" | "store";
 
 const OPTIONS: { type: AccountType; href: string; icon: IconName; title: string; detail: string }[] = [
-  { type: "customer", href: "/ingresar", icon: "todo", title: "Soy cliente", detail: "Quiero comprar" },
+  { type: "customer", href: "/ingresar", icon: "persona", title: "Soy cliente", detail: "Quiero comprar" },
   { type: "store", href: "/tienda/ingresar", icon: "tienda", title: "Soy tienda", detail: "Quiero vender" },
 ];
 
